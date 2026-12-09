@@ -1,0 +1,1174 @@
+{
+  "imageOverrides": {},
+  "projectOverrides": {},
+  "projects": [
+    {
+      "id": "residential-elevations",
+      "slug": "residential-elevations-delhi-ncr",
+      "title": "Luxury Residential Facades",
+      "clientSubtitle": "Builder Floor & Villa Elevations",
+      "location": "Delhi NCR",
+      "category": "Residential Facades",
+      "discipline": "Exterior",
+      "description": "Sculptural multi-tiered residential facade concepts crafted with geometric warm limestone louvers, vertical brass detailing, layered perimeter lighting, and floor-to-ceiling thermal glazing.",
+      "scope": [
+        "Architectural Elevation",
+        "Day & Dusk Lighting Design",
+        "3D Visualization",
+        "Material & Stone Detailing"
+      ],
+      "featured": true,
+      "heroImage": {
+        "src": "/images/hero/hero-dusk-residence.webp",
+        "thumb": "/images/hero/hero-dusk-residence-thumb.webp",
+        "width": 1162,
+        "height": 1280,
+        "thumb_width": 800,
+        "thumb_height": 881,
+        "alt": "Luxury Residential Elevation at Dusk - DESIGNIUM Architecture",
+        "caption": "Dusk facade render with ambient architectural lighting"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/residential-elevation/elevation-dusk.webp",
+          "thumb": "/images/projects/residential-elevation/elevation-dusk-thumb.webp",
+          "width": 1162,
+          "height": 1280,
+          "thumb_width": 800,
+          "thumb_height": 881,
+          "alt": "Residential elevation twilight perspective"
+        },
+        {
+          "src": "/images/projects/residential-elevation/elevation-day.webp",
+          "thumb": "/images/projects/residential-elevation/elevation-day-thumb.webp",
+          "width": 948,
+          "height": 1080,
+          "thumb_width": 800,
+          "thumb_height": 911,
+          "alt": "Daylight view showing limestone louvers and balcony articulation"
+        },
+        {
+          "src": "/images/projects/residential-elevation/elevation-2-dusk.webp",
+          "thumb": "/images/projects/residential-elevation/elevation-2-dusk-thumb.webp",
+          "width": 1129,
+          "height": 1280,
+          "thumb_width": 800,
+          "thumb_height": 906,
+          "alt": "Alternative dusk elevation with warm timber soffits"
+        },
+        {
+          "src": "/images/projects/residential-elevation/elevation-2-night.webp",
+          "thumb": "/images/projects/residential-elevation/elevation-2-night-thumb.webp",
+          "width": 573,
+          "height": 720,
+          "thumb_width": 573,
+          "thumb_height": 720,
+          "alt": "Night elevation with integrated lighting system"
+        },
+        {
+          "src": "/images/projects/residential-elevation/elevation-modern-3.webp",
+          "thumb": "/images/projects/residential-elevation/elevation-modern-3-thumb.webp",
+          "width": 1125,
+          "height": 1125,
+          "thumb_width": 800,
+          "thumb_height": 800,
+          "alt": "Contemporary multi-unit residential elevation"
+        },
+        {
+          "src": "/images/projects/residential-elevation/elevation-modern-4.webp",
+          "thumb": "/images/projects/residential-elevation/elevation-modern-4-thumb.webp",
+          "width": 1090,
+          "height": 1054,
+          "thumb_width": 800,
+          "thumb_height": 773,
+          "alt": "Geometric facade articulation with stone fluting"
+        }
+      ]
+    },
+    {
+      "id": "mmtc-pamp",
+      "slug": "mmtc-pamp-gold-retail-mumbai",
+      "title": "MMTC-PAMP Boutique",
+      "clientSubtitle": "Swiss Excellence Precious Metals Retail Store",
+      "location": "Thane, Mumbai",
+      "category": "Retail",
+      "discipline": "Interior",
+      "description": "A flagship retail boutique for MMTC-PAMP, combining Swiss precision, secure bullion display casework, bespoke acoustic timber paneling, and discreet VIP consultation alcoves.",
+      "scope": [
+        "Retail Interior Architecture",
+        "Security & Vault Integration",
+        "Custom Display Millwork",
+        "Turnkey Lighting"
+      ],
+      "featured": true,
+      "heroImage": {
+        "src": "/images/projects/mmtc-pamp/mmtc-finished-photo.webp",
+        "thumb": "/images/projects/mmtc-pamp/mmtc-finished-photo-thumb.webp",
+        "width": 754,
+        "height": 891,
+        "thumb_width": 754,
+        "thumb_height": 891,
+        "alt": "MMTC-PAMP Boutique Completed Retail Store in Thane, Mumbai"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/mmtc-pamp/mmtc-finished-photo.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-finished-photo-thumb.webp",
+          "width": 754,
+          "height": 891,
+          "thumb_width": 754,
+          "thumb_height": 891,
+          "alt": "Completed retail showroom execution"
+        },
+        {
+          "src": "/images/projects/mmtc-pamp/mmtc-render-facade.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-render-facade-thumb.webp",
+          "width": 660,
+          "height": 896,
+          "thumb_width": 660,
+          "thumb_height": 896,
+          "alt": "Original 3D conceptual render of the storefront"
+        },
+        {
+          "src": "/images/projects/mmtc-pamp/mmtc-plan-view.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-plan-view-thumb.webp",
+          "width": 515,
+          "height": 891,
+          "thumb_width": 515,
+          "thumb_height": 891,
+          "alt": "Detailed architectural space plan and customer flow diagram"
+        },
+        {
+          "src": "/images/projects/mmtc-pamp/mmtc-detail-render-1.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-detail-render-1-thumb.webp",
+          "width": 935,
+          "height": 526,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "3D render detail of transaction counter and branded focal wall"
+        },
+        {
+          "src": "/images/projects/mmtc-pamp/mmtc-detail-render-2.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-detail-render-2-thumb.webp",
+          "width": 935,
+          "height": 526,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "VIP bullion consultation zone with acoustic acoustic fins"
+        },
+        {
+          "src": "/images/projects/mmtc-pamp/mmtc-detail-render-3.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-detail-render-3-thumb.webp",
+          "width": 935,
+          "height": 526,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "Display pedestal render with directional high-CRI lighting"
+        },
+        {
+          "src": "/images/projects/mmtc-pamp/mmtc-detail-render-4.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-detail-render-4-thumb.webp",
+          "width": 935,
+          "height": 526,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "Entrance vestibule render with illuminated signage"
+        }
+      ],
+      "sliderComparison": {
+        "type": "render_vs_finished",
+        "beforeLabel": "3D Design Render",
+        "afterLabel": "Executed Reality",
+        "beforeImage": {
+          "src": "/images/projects/mmtc-pamp/mmtc-render-facade.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-render-facade-thumb.webp",
+          "width": 660,
+          "height": 896,
+          "thumb_width": 660,
+          "thumb_height": 896,
+          "alt": "MMTC-PAMP 3D Conceptual Design Render"
+        },
+        "afterImage": {
+          "src": "/images/projects/mmtc-pamp/mmtc-finished-photo.webp",
+          "thumb": "/images/projects/mmtc-pamp/mmtc-finished-photo-thumb.webp",
+          "width": 754,
+          "height": 891,
+          "thumb_width": 754,
+          "thumb_height": 891,
+          "alt": "MMTC-PAMP Completed Store Execution in Thane"
+        },
+        "note": "Side-by-side comparison demonstrating millimeter accuracy between Designium's 3D render and final on-site execution."
+      }
+    },
+    {
+      "id": "jakson-green",
+      "slug": "jakson-green-corporate-headquarters",
+      "title": "Jakson Green Headquarters",
+      "clientSubtitle": "Corporate Office & Executive Management Floor",
+      "location": "Noida",
+      "category": "Corporate",
+      "discipline": "Interior",
+      "description": "Comprehensive corporate interior architecture spanning executive boardrooms, senior management suites, open work bays, acoustic collaboration hubs, and a complete cafeteria transformation.",
+      "scope": [
+        "Corporate Interior Architecture",
+        "Turnkey Construction",
+        "Executive Boardroom Design",
+        "Cafeteria Transformation",
+        "Bespoke Acoustic Integration"
+      ],
+      "featured": true,
+      "heroImage": {
+        "src": "/images/projects/jakson-green/built-1.webp",
+        "thumb": "/images/projects/jakson-green/built-1-thumb.webp",
+        "width": 805,
+        "height": 536,
+        "thumb_width": 800,
+        "thumb_height": 532,
+        "alt": "Jakson Green Noida Corporate Headquarters Interior Execution"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/jakson-green/built-1.webp",
+          "thumb": "/images/projects/jakson-green/built-1-thumb.webp",
+          "width": 805,
+          "height": 536,
+          "thumb_width": 800,
+          "thumb_height": 532,
+          "alt": "Completed executive work lounge and corridor"
+        },
+        {
+          "src": "/images/projects/jakson-green/built-2.webp",
+          "thumb": "/images/projects/jakson-green/built-2-thumb.webp",
+          "width": 764,
+          "height": 509,
+          "thumb_width": 764,
+          "thumb_height": 509,
+          "alt": "Primary corporate circulation spine"
+        },
+        {
+          "src": "/images/projects/jakson-green/built-3.webp",
+          "thumb": "/images/projects/jakson-green/built-3-thumb.webp",
+          "width": 794,
+          "height": 529,
+          "thumb_width": 794,
+          "thumb_height": 529,
+          "alt": "Collaborative team workspace with ergonomic pods"
+        },
+        {
+          "src": "/images/projects/jakson-green/built-4.webp",
+          "thumb": "/images/projects/jakson-green/built-4-thumb.webp",
+          "width": 796,
+          "height": 530,
+          "thumb_width": 796,
+          "thumb_height": 530,
+          "alt": "Executive office suite with soundproof acoustic glass"
+        },
+        {
+          "src": "/images/projects/jakson-green/boardroom-1.webp",
+          "thumb": "/images/projects/jakson-green/boardroom-1-thumb.webp",
+          "width": 1115,
+          "height": 622,
+          "thumb_width": 800,
+          "thumb_height": 446,
+          "alt": "3D visualization of board table with integrated AV system"
+        },
+        {
+          "src": "/images/projects/jakson-green/boardroom-2.webp",
+          "thumb": "/images/projects/jakson-green/boardroom-2-thumb.webp",
+          "width": 1107,
+          "height": 631,
+          "thumb_width": 800,
+          "thumb_height": 456,
+          "alt": "Management conference room render with acoustic timber slats"
+        },
+        {
+          "src": "/images/projects/jakson-green/cabin-1.webp",
+          "thumb": "/images/projects/jakson-green/cabin-1-thumb.webp",
+          "width": 1075,
+          "height": 606,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "Executive director cabin 3D visualization"
+        },
+        {
+          "src": "/images/projects/jakson-green/cabin-2.webp",
+          "thumb": "/images/projects/jakson-green/cabin-2-thumb.webp",
+          "width": 1119,
+          "height": 629,
+          "thumb_width": 800,
+          "thumb_height": 449,
+          "alt": "Senior management private consultation suite"
+        },
+        {
+          "src": "/images/projects/jakson-green/reception.webp",
+          "thumb": "/images/projects/jakson-green/reception-thumb.webp",
+          "width": 1074,
+          "height": 599,
+          "thumb_width": 800,
+          "thumb_height": 446,
+          "alt": "Main corporate welcome reception and waiting lobby"
+        },
+        {
+          "src": "/images/projects/jakson-green/construction-1.webp",
+          "thumb": "/images/projects/jakson-green/construction-1-thumb.webp",
+          "width": 468,
+          "height": 351,
+          "thumb_width": 468,
+          "thumb_height": 351,
+          "alt": "On-site partition framing and MEP rough-in progress"
+        },
+        {
+          "src": "/images/projects/jakson-green/construction-2.webp",
+          "thumb": "/images/projects/jakson-green/construction-2-thumb.webp",
+          "width": 729,
+          "height": 496,
+          "thumb_width": 729,
+          "thumb_height": 496,
+          "alt": "Ceiling framing and ductwork installation at site"
+        }
+      ],
+      "sliderComparison": {
+        "type": "old_vs_new",
+        "beforeLabel": "Original Space",
+        "afterLabel": "Renovated Cafeteria",
+        "beforeImage": {
+          "src": "/images/projects/jakson-green/cafe-old-2.webp",
+          "thumb": "/images/projects/jakson-green/cafe-old-2-thumb.webp",
+          "width": 639,
+          "height": 479,
+          "thumb_width": 639,
+          "thumb_height": 479,
+          "alt": "Jakson Noida Original Outdated Cafeteria Space"
+        },
+        "afterImage": {
+          "src": "/images/projects/jakson-green/cafe-new-2.webp",
+          "thumb": "/images/projects/jakson-green/cafe-new-2-thumb.webp",
+          "width": 639,
+          "height": 479,
+          "thumb_width": 639,
+          "thumb_height": 479,
+          "alt": "Jakson Green Revitalized Contemporary Cafeteria Design"
+        },
+        "note": "Complete cafeteria renewal: replacing industrial utilitarian dining with an energizing Scandinavian biophilic dining lounge."
+      }
+    },
+    {
+      "id": "residence-gurugram",
+      "slug": "residence-experion-windchants-gurugram",
+      "title": "Residence, Gurugram",
+      "clientSubtitle": "Experion Windchants Luxury Apartment",
+      "location": "Gurugram, Haryana",
+      "category": "Luxury Residential",
+      "discipline": "Interior",
+      "description": "An ultra-luxury bespoke apartment interior blending Italian marble floors, fluted champagne-gold metal partitions, ambient warm coves, and custom-tailored joinery for elevated family living.",
+      "scope": [
+        "Space Planning & Layouts",
+        "Interior Detailing & 3D Renders",
+        "Material Palette Selection",
+        "Site Supervision"
+      ],
+      "featured": true,
+      "heroImage": {
+        "src": "/images/projects/residence-gurugram/living-render.webp",
+        "thumb": "/images/projects/residence-gurugram/living-render-thumb.webp",
+        "width": 1280,
+        "height": 960,
+        "thumb_width": 800,
+        "thumb_height": 600,
+        "alt": "Residence Gurugram Luxury Living Room Designium Interior"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/residence-gurugram/living-render.webp",
+          "thumb": "/images/projects/residence-gurugram/living-render-thumb.webp",
+          "width": 1280,
+          "height": 960,
+          "thumb_width": 800,
+          "thumb_height": 600,
+          "alt": "Grand formal living room with custom bronze screen and Italian marble"
+        },
+        {
+          "src": "/images/projects/residence-gurugram/dining-render.webp",
+          "thumb": "/images/projects/residence-gurugram/dining-render-thumb.webp",
+          "width": 657,
+          "height": 415,
+          "thumb_width": 657,
+          "thumb_height": 415,
+          "alt": "Dining suite with bespoke chandelier and brass display wall"
+        },
+        {
+          "src": "/images/projects/residence-gurugram/master-bed-render.webp",
+          "thumb": "/images/projects/residence-gurugram/master-bed-render-thumb.webp",
+          "width": 657,
+          "height": 415,
+          "thumb_width": 657,
+          "thumb_height": 415,
+          "alt": "Master bedroom retreat with upholstered headboard wall"
+        },
+        {
+          "src": "/images/projects/residence-gurugram/bedroom-render-2.webp",
+          "thumb": "/images/projects/residence-gurugram/bedroom-render-2-thumb.webp",
+          "width": 657,
+          "height": 415,
+          "thumb_width": 657,
+          "thumb_height": 415,
+          "alt": "Secondary bedroom with integrated study alcove"
+        },
+        {
+          "src": "/images/projects/residence-gurugram/bedroom-render-3.webp",
+          "thumb": "/images/projects/residence-gurugram/bedroom-render-3-thumb.webp",
+          "width": 657,
+          "height": 415,
+          "thumb_width": 657,
+          "thumb_height": 415,
+          "alt": "Guest bedroom featuring neutral textured wall coverings"
+        },
+        {
+          "src": "/images/projects/residence-gurugram/site-progress-3.webp",
+          "thumb": "/images/projects/residence-gurugram/site-progress-3-thumb.webp",
+          "width": 960,
+          "height": 1280,
+          "thumb_width": 800,
+          "thumb_height": 1066,
+          "alt": "Site progress: masonry, electrical conduit channeling, and drywalls"
+        }
+      ]
+    },
+    {
+      "id": "residence-faridabad",
+      "slug": "residence-faridabad-kommon-people",
+      "title": "Residence, Faridabad",
+      "clientSubtitle": "Kommon People Luxury Home",
+      "location": "Faridabad, Haryana",
+      "category": "Luxury Residential",
+      "discipline": "Interior",
+      "description": "Contemporary residential interiors emphasizing warm minimalist textures, discreet recessed architectural illumination, open-concept kitchen flow, and bespoke millwork storage.",
+      "scope": [
+        "Concept Design",
+        "3D Photorealistic Renders",
+        "Kitchen Engineering",
+        "Joinery Detailing"
+      ],
+      "featured": false,
+      "heroImage": {
+        "src": "/images/projects/residence-faridabad/living-render.webp",
+        "thumb": "/images/projects/residence-faridabad/living-render-thumb.webp",
+        "width": 1280,
+        "height": 720,
+        "thumb_width": 800,
+        "thumb_height": 450,
+        "alt": "Residence Faridabad Open Concept Living Area"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/residence-faridabad/living-render.webp",
+          "thumb": "/images/projects/residence-faridabad/living-render-thumb.webp",
+          "width": 1280,
+          "height": 720,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "Open-plan living room with fluted panelling and soft cove lighting"
+        },
+        {
+          "src": "/images/projects/residence-faridabad/dining-render.webp",
+          "thumb": "/images/projects/residence-faridabad/dining-render-thumb.webp",
+          "width": 1280,
+          "height": 720,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "Integrated dining and entertaining setting"
+        },
+        {
+          "src": "/images/projects/residence-faridabad/kitchen-render.webp",
+          "thumb": "/images/projects/residence-faridabad/kitchen-render-thumb.webp",
+          "width": 1280,
+          "height": 720,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "Contemporary modular kitchen with concealed handleless cabinetry"
+        },
+        {
+          "src": "/images/projects/residence-faridabad/bedroom-render.webp",
+          "thumb": "/images/projects/residence-faridabad/bedroom-render-thumb.webp",
+          "width": 1280,
+          "height": 720,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "Serene bedroom design with natural wood and linen tones"
+        },
+        {
+          "src": "/images/projects/residence-faridabad/lounge-render.webp",
+          "thumb": "/images/projects/residence-faridabad/lounge-render-thumb.webp",
+          "width": 1280,
+          "height": 720,
+          "thumb_width": 800,
+          "thumb_height": 450,
+          "alt": "Private family entertainment lounge"
+        }
+      ]
+    },
+    {
+      "id": "dibber-preschool",
+      "slug": "dibber-international-preschool-gurugram",
+      "title": "Dibber International Preschool",
+      "clientSubtitle": "Nordic Early Childhood Education Facility",
+      "location": "Gurugram, Haryana",
+      "category": "Educational",
+      "discipline": "Both",
+      "description": "A dual-scope architecture and interior project delivering Scandinavian-inspired educational spaces prioritizing child safety, biophilic light penetration, play ergonomics, and vibrant facade accents.",
+      "scope": [
+        "Exterior Facade Design",
+        "Classroom & Activity Room Interiors",
+        "Child-Safe Landscape Architecture",
+        "Site Progress Supervision"
+      ],
+      "featured": true,
+      "heroImage": {
+        "src": "/images/projects/dibber-preschool/exterior-render.webp",
+        "thumb": "/images/projects/dibber-preschool/exterior-render-thumb.webp",
+        "width": 522,
+        "height": 475,
+        "thumb_width": 522,
+        "thumb_height": 475,
+        "alt": "Dibber International Preschool Gurugram Exterior Facade"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/dibber-preschool/exterior-render.webp",
+          "thumb": "/images/projects/dibber-preschool/exterior-render-thumb.webp",
+          "width": 522,
+          "height": 475,
+          "thumb_width": 522,
+          "thumb_height": 475,
+          "alt": "Exterior architecture with colorful rhythmic geometric louvers"
+        },
+        {
+          "src": "/images/projects/dibber-preschool/reception-render.webp",
+          "thumb": "/images/projects/dibber-preschool/reception-render-thumb.webp",
+          "width": 633,
+          "height": 475,
+          "thumb_width": 633,
+          "thumb_height": 475,
+          "alt": "Child-friendly reception and parent greeting lobby"
+        },
+        {
+          "src": "/images/projects/dibber-preschool/play-area.webp",
+          "thumb": "/images/projects/dibber-preschool/play-area-thumb.webp",
+          "width": 633,
+          "height": 475,
+          "thumb_width": 633,
+          "thumb_height": 475,
+          "alt": "Indoor developmental soft-play arena with natural wood finishes"
+        },
+        {
+          "src": "/images/projects/dibber-preschool/site-progress-1.webp",
+          "thumb": "/images/projects/dibber-preschool/site-progress-1-thumb.webp",
+          "width": 633,
+          "height": 475,
+          "thumb_width": 633,
+          "thumb_height": 475,
+          "alt": "On-site construction: boundary wall, foundation and structural framework"
+        },
+        {
+          "src": "/images/projects/dibber-preschool/site-progress-2.webp",
+          "thumb": "/images/projects/dibber-preschool/site-progress-2-thumb.webp",
+          "width": 633,
+          "height": 486,
+          "thumb_width": 633,
+          "thumb_height": 486,
+          "alt": "Interior framing and drywall partitions on site"
+        },
+        {
+          "src": "/images/projects/dibber-preschool/site-progress-3.webp",
+          "thumb": "/images/projects/dibber-preschool/site-progress-3-thumb.webp",
+          "width": 356,
+          "height": 475,
+          "thumb_width": 356,
+          "thumb_height": 475,
+          "alt": "Mechanical and electrical ceiling installation on site"
+        }
+      ]
+    },
+    {
+      "id": "city-tower",
+      "slug": "city-tower-commercial-hub",
+      "title": "City Tower Commercial Hub",
+      "clientSubtitle": "Corporate Commercial Building",
+      "location": "Delhi NCR",
+      "category": "Commercial Architecture",
+      "discipline": "Construction",
+      "description": "Contemporary commercial tower featuring high-efficiency double-glazed curtain walls, structural solar shading fins, multi-level retail podiums, and grade-A corporate floor plates.",
+      "scope": [
+        "Commercial Facade Architecture",
+        "Structural Planning Coordination",
+        "Construction Progress Supervision",
+        "Curtain Wall Engineering"
+      ],
+      "featured": false,
+      "heroImage": {
+        "src": "/images/projects/city-tower/city-tower-facade.webp",
+        "thumb": "/images/projects/city-tower/city-tower-facade-thumb.webp",
+        "width": 1920,
+        "height": 662,
+        "thumb_width": 800,
+        "thumb_height": 276,
+        "alt": "City Tower Commercial Facade Designium Architecture"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/city-tower/city-tower-facade.webp",
+          "thumb": "/images/projects/city-tower/city-tower-facade-thumb.webp",
+          "width": 1920,
+          "height": 662,
+          "thumb_width": 800,
+          "thumb_height": 276,
+          "alt": "3D architectural render of modern multi-storey commercial tower"
+        },
+        {
+          "src": "/images/projects/city-tower/city-tower-site-1.webp",
+          "thumb": "/images/projects/city-tower/city-tower-site-1-thumb.webp",
+          "width": 716,
+          "height": 402,
+          "thumb_width": 716,
+          "thumb_height": 402,
+          "alt": "Tower superstructure under construction with perimeter safety netting"
+        },
+        {
+          "src": "/images/projects/city-tower/city-tower-site-2.webp",
+          "thumb": "/images/projects/city-tower/city-tower-site-2-thumb.webp",
+          "width": 770,
+          "height": 426,
+          "thumb_width": 770,
+          "thumb_height": 426,
+          "alt": "Structural frame progress view from adjacent roadway"
+        },
+        {
+          "src": "/images/projects/city-tower/city-tower-site-3.webp",
+          "thumb": "/images/projects/city-tower/city-tower-site-3-thumb.webp",
+          "width": 742,
+          "height": 556,
+          "thumb_width": 742,
+          "thumb_height": 556,
+          "alt": "Ground podium level columns and shuttering work"
+        },
+        {
+          "src": "/images/projects/city-tower/city-tower-site-4.webp",
+          "thumb": "/images/projects/city-tower/city-tower-site-4-thumb.webp",
+          "width": 556,
+          "height": 417,
+          "thumb_width": 556,
+          "thumb_height": 417,
+          "alt": "Elevated floor slab casting and rebar reinforcement"
+        }
+      ]
+    },
+    {
+      "id": "ds-fitness",
+      "slug": "ds-fitness-club-delhi",
+      "title": "DS Fitness Club",
+      "clientSubtitle": "High-Energy Health & Performance Facility",
+      "location": "Mayur Vihar, East Delhi",
+      "category": "Fitness",
+      "discipline": "Interior",
+      "description": "A dynamic fitness interior engineered with industrial charcoal acoustic ceilings, vibration-absorbing athletic flooring, high-contrast linear neon tracks, and zoned workout bays.",
+      "scope": [
+        "Commercial Interior Design",
+        "Acoustic & Vibration Engineering",
+        "HVAC Air Exchange Layout",
+        "Dynamic Lighting Design"
+      ],
+      "featured": false,
+      "heroImage": {
+        "src": "/images/projects/ds-fitness/fitness-floor-1.webp",
+        "thumb": "/images/projects/ds-fitness/fitness-floor-1-thumb.webp",
+        "width": 958,
+        "height": 718,
+        "thumb_width": 800,
+        "thumb_height": 599,
+        "alt": "DS Fitness Club Main Workout Floor Mayur Vihar"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/ds-fitness/fitness-floor-1.webp",
+          "thumb": "/images/projects/ds-fitness/fitness-floor-1-thumb.webp",
+          "width": 958,
+          "height": 718,
+          "thumb_width": 800,
+          "thumb_height": 599,
+          "alt": "Main cardio and resistance training arena"
+        },
+        {
+          "src": "/images/projects/ds-fitness/fitness-floor-2.webp",
+          "thumb": "/images/projects/ds-fitness/fitness-floor-2-thumb.webp",
+          "width": 958,
+          "height": 718,
+          "thumb_width": 800,
+          "thumb_height": 599,
+          "alt": "Free-weights area with safety mirrors and rubberized athletic flooring"
+        },
+        {
+          "src": "/images/projects/ds-fitness/cardio-1.webp",
+          "thumb": "/images/projects/ds-fitness/cardio-1-thumb.webp",
+          "width": 1033,
+          "height": 777,
+          "thumb_width": 800,
+          "thumb_height": 601,
+          "alt": "Treadmill and cross-trainer bank facing full-height window wall"
+        },
+        {
+          "src": "/images/projects/ds-fitness/weights-1.webp",
+          "thumb": "/images/projects/ds-fitness/weights-1-thumb.webp",
+          "width": 920,
+          "height": 777,
+          "thumb_width": 800,
+          "thumb_height": 675,
+          "alt": "Heavy lifting platform with architectural truss lighting"
+        },
+        {
+          "src": "/images/projects/ds-fitness/lounge-1.webp",
+          "thumb": "/images/projects/ds-fitness/lounge-1-thumb.webp",
+          "width": 1043,
+          "height": 782,
+          "thumb_width": 800,
+          "thumb_height": 599,
+          "alt": "Nutrition shake counter and recovery lounge"
+        },
+        {
+          "src": "/images/projects/ds-fitness/reception-1.webp",
+          "thumb": "/images/projects/ds-fitness/reception-1-thumb.webp",
+          "width": 1043,
+          "height": 782,
+          "thumb_width": 800,
+          "thumb_height": 599,
+          "alt": "Branded members check-in desk with backlit acrylic logo"
+        }
+      ]
+    },
+    {
+      "id": "boollywood-cafe",
+      "slug": "boollywood-of-momos-delhi",
+      "title": "Boollywood of Momos Cafe",
+      "clientSubtitle": "Boutique Hospitality & Dining Concept",
+      "location": "Laxmi Nagar, East Delhi",
+      "category": "Hospitality",
+      "discipline": "Interior",
+      "description": "A high-energy urban cafe interior infused with cinematic neon typography, exposed brick accents, custom faux-leather banquet booths, and efficient compact kitchen coordination.",
+      "scope": [
+        "Hospitality Interior Architecture",
+        "Bespoke Lighting & Neon Art",
+        "Kitchen Ventilation Layout",
+        "Custom Millwork & Seating"
+      ],
+      "featured": false,
+      "heroImage": {
+        "src": "/images/projects/boollywood-cafe/cafe-neon-seating-1.webp",
+        "thumb": "/images/projects/boollywood-cafe/cafe-neon-seating-1-thumb.webp",
+        "width": 723,
+        "height": 1024,
+        "thumb_width": 723,
+        "thumb_height": 1024,
+        "alt": "Boollywood of Momos Cafe Interior with Neon Art"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/boollywood-cafe/cafe-neon-seating-1.webp",
+          "thumb": "/images/projects/boollywood-cafe/cafe-neon-seating-1-thumb.webp",
+          "width": 723,
+          "height": 1024,
+          "thumb_width": 723,
+          "thumb_height": 1024,
+          "alt": "Main dining zone with custom typographic neon artwork"
+        },
+        {
+          "src": "/images/projects/boollywood-cafe/cafe-booth-1.webp",
+          "thumb": "/images/projects/boollywood-cafe/cafe-booth-1-thumb.webp",
+          "width": 768,
+          "height": 1024,
+          "thumb_width": 768,
+          "thumb_height": 1024,
+          "alt": "Cozy upholstered dining booths with pendant ambient glow"
+        },
+        {
+          "src": "/images/projects/boollywood-cafe/cafe-counter-1.webp",
+          "thumb": "/images/projects/boollywood-cafe/cafe-counter-1-thumb.webp",
+          "width": 968,
+          "height": 746,
+          "thumb_width": 800,
+          "thumb_height": 616,
+          "alt": "Order placement counter with illuminated menu bulkheads"
+        },
+        {
+          "src": "/images/projects/boollywood-cafe/cafe-dining-1.webp",
+          "thumb": "/images/projects/boollywood-cafe/cafe-dining-1-thumb.webp",
+          "width": 842,
+          "height": 1071,
+          "thumb_width": 800,
+          "thumb_height": 1017,
+          "alt": "Banquette dining line with patterned feature backdrop"
+        },
+        {
+          "src": "/images/projects/boollywood-cafe/cafe-ambiance-1.webp",
+          "thumb": "/images/projects/boollywood-cafe/cafe-ambiance-1-thumb.webp",
+          "width": 993,
+          "height": 763,
+          "thumb_width": 800,
+          "thumb_height": 614,
+          "alt": "Warm atmospheric lighting across customer seating"
+        }
+      ]
+    }
+  ],
+  "pageMedia": [],
+  "team": [
+    {
+      "id": "ar-kuldeep-raghav",
+      "name": "Ar. Kuldeep Raghav",
+      "role": "Principal Architect (Founder, Director)",
+      "image": {
+        "src": "/images/team/ar-kuldeep-raghav.webp",
+        "thumb": "/images/team/ar-kuldeep-raghav-thumb.webp",
+        "width": 210,
+        "height": 270,
+        "thumb_width": 210,
+        "thumb_height": 270,
+        "alt": "Ar. Kuldeep Raghav - Principal Architect & Founder"
+      },
+      "bio": "As an illustrious project leader, he oversees the overall development of every assignment from initial conceptualization to turnkey handover.",
+      "credentials": [
+        "Masters of Architecture",
+        "MBA in Project Management",
+        "Graduation in Architecture",
+        "Diploma in Architecture",
+        "Council of Architecture (CoA) Registered"
+      ]
+    },
+    {
+      "id": "mr-manoj-raghav",
+      "name": "Mr. Manoj Raghav",
+      "role": "Co-Founder, Managing Director",
+      "image": {
+        "src": "/images/team/mr-manoj-raghav.webp",
+        "thumb": "/images/team/mr-manoj-raghav-thumb.webp",
+        "width": 224,
+        "height": 272,
+        "thumb_width": 224,
+        "thumb_height": 272,
+        "alt": "Mr. Manoj Raghav - Co-Founder & Managing Director"
+      },
+      "bio": "As administrative head, he leads organizational administration, resource coordination, and oversees the strict execution of established management and operational policies.",
+      "credentials": [
+        "Executive Project Administration",
+        "Operations Management",
+        "Client Relations & Governance"
+      ]
+    },
+    {
+      "id": "ms-jagriti",
+      "name": "Ms. Jagriti",
+      "role": "Director (Interior Designer)",
+      "image": {
+        "src": "/images/team/ms-jagriti.webp",
+        "thumb": "/images/team/ms-jagriti-thumb.webp",
+        "width": 210,
+        "height": 270,
+        "thumb_width": 210,
+        "thumb_height": 270,
+        "alt": "Ms. Jagriti - Director & Interior Designer"
+      },
+      "bio": "An eminent interior designer with 8 years of vast industry experience, guiding bespoke residential, hospitality, and corporate interior architecture with refined material fluency.",
+      "credentials": [
+        "8 Years Professional Interior Experience",
+        "Bespoke Millwork & Material Specialist",
+        "Spatial Ergonomics & Lighting Design"
+      ]
+    },
+    {
+      "id": "mr-sandeep-vajpayee",
+      "name": "Mr. Sandeep Vajpayee",
+      "role": "Relationship & Resource Management Head",
+      "image": {
+        "src": "/images/team/mr-sandeep-vajpayee.webp",
+        "thumb": "/images/team/mr-sandeep-vajpayee-thumb.webp",
+        "width": 224,
+        "height": 270,
+        "thumb_width": 224,
+        "thumb_height": 270,
+        "alt": "Mr. Sandeep Vajpayee - Relationship & Resource Management Head"
+      },
+      "bio": "Responsible for strategic resource allocation, project staffing capacity, and nurturing enduring client partnerships across corporate and institutional accounts.",
+      "credentials": [
+        "Resource & Staffing Planning",
+        "Client Relationship Strategy",
+        "Cross-Disciplinary Allocation"
+      ]
+    },
+    {
+      "id": "ar-sintu-kumar",
+      "name": "Ar. Sintu Kumar",
+      "role": "Senior Architect, BIM Expert",
+      "image": {
+        "src": "/images/team/ar-sintu-kumar.webp",
+        "thumb": "/images/team/ar-sintu-kumar-thumb.webp",
+        "width": 210,
+        "height": 274,
+        "thumb_width": 210,
+        "thumb_height": 274,
+        "alt": "Ar. Sintu Kumar - Senior Architect & BIM Coordinator"
+      },
+      "bio": "An adept design coordinator managing detailed architectural working drawings, client technical interfaces, and BIM document packages for site execution.",
+      "credentials": [
+        "Building Information Modeling (BIM)",
+        "Technical Working Drawings & Detailing",
+        "Site Execution Coordination"
+      ]
+    },
+    {
+      "id": "mr-lal-mohd",
+      "name": "Mr. Lal Mohd.",
+      "role": "Director (Business Development)",
+      "image": {
+        "src": "/images/team/mr-lal-mohd.webp",
+        "thumb": "/images/team/mr-lal-mohd-thumb.webp",
+        "width": 229,
+        "height": 297,
+        "thumb_width": 229,
+        "thumb_height": 297,
+        "alt": "Mr. Lal Mohd. - Director, Business Development"
+      },
+      "bio": "Drives business growth, strategic alliances, and market competitiveness with a proactive client-focused approach across North India.",
+      "credentials": [
+        "Market Expansion & New Alliances",
+        "Strategic Business Development",
+        "Institutional Account Management"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-mmtc-pamp",
+      "clientName": "Vikramaditya Mehta",
+      "clientRole": "Retail Rollout Lead",
+      "projectTitle": "MMTC-PAMP Gold Boutique",
+      "location": "Thane, Mumbai",
+      "rating": 5,
+      "quote": "Designium translated our 3D flagship render into reality down to the millimeter—acoustic timber fins, bullion display lighting, and security vault integration were delivered ahead of launch.",
+      "avatarImage": "",
+      "projectImage": "/images/projects/mmtc-pamp/mmtc-finished-photo.webp",
+      "verified": true,
+      "createdAt": "2026-08-14"
+    },
+    {
+      "id": "rev-jakson-green",
+      "clientName": "Anurag Deshmukh",
+      "clientRole": "VP Facilities & Corporate Services",
+      "projectTitle": "Jakson Green Headquarters",
+      "location": "Noida, Sector 63",
+      "rating": 5,
+      "quote": "Their single-window control over executive boardrooms, acoustic glass cabins, and our cafeteria transformation eliminated multi-vendor delays and stayed strictly within budget.",
+      "avatarImage": "",
+      "projectImage": "/images/projects/jakson-green/cafe-new-2.webp",
+      "verified": true,
+      "createdAt": "2026-09-02"
+    },
+    {
+      "id": "rev-windchants",
+      "clientName": "Rohan & Meera Kapoor",
+      "clientRole": "Homeowners",
+      "projectTitle": "Experion Windchants Residence",
+      "location": "Sector 112, Gurugram",
+      "rating": 5,
+      "quote": "From Italian marble inlays and fluted champagne-gold screens to disciplined site MEP chasing, Ar. Kuldeep and Ms. Jagriti crafted a warm, timeless home we love returning to every evening.",
+      "avatarImage": "",
+      "projectImage": "/images/projects/residence-gurugram/living-render.webp",
+      "verified": true,
+      "createdAt": "2026-09-21"
+    },
+    {
+      "id": "rev-dibber",
+      "clientName": "Nandini Sharma",
+      "clientRole": "Centre Operations Director",
+      "projectTitle": "Dibber International Preschool",
+      "location": "Gurugram, Haryana",
+      "rating": 5,
+      "quote": "Designium balanced Nordic warmth with uncompromising child-safety detailing—rounded joinery, natural daylighting, and rhythmic exterior louvers delivered on a tight academic calendar.",
+      "avatarImage": "",
+      "projectImage": "/images/projects/dibber-preschool/exterior-render.webp",
+      "verified": true,
+      "createdAt": "2026-10-08"
+    },
+    {
+      "id": "rev-elevation",
+      "clientName": "Saurabh Bansal",
+      "clientRole": "Director, Urban Residential Ventures",
+      "projectTitle": "Bespoke Villa & Builder Floor Facades",
+      "location": "South Delhi & Faridabad",
+      "rating": 5,
+      "quote": "Their dusk lighting studies and BIM-coordinated facade drawings meant our site engineers never had to guess a single stone joint or louver anchor.",
+      "avatarImage": "",
+      "projectImage": "/images/projects/residential-elevation/elevation-dusk.webp",
+      "verified": true,
+      "createdAt": "2026-10-29"
+    },
+    {
+      "id": "rev-city-tower",
+      "clientName": "Rajeshwar Goel",
+      "clientRole": "Managing Partner",
+      "projectTitle": "City Tower Commercial Hub",
+      "location": "Delhi NCR",
+      "rating": 5,
+      "quote": "From initial total station survey and rebar inspections to facade curtain-wall engineering, Designium’s supervision protected both structural quality and project cashflow.",
+      "avatarImage": "",
+      "projectImage": "/images/projects/city-tower/city-tower-facade.webp",
+      "verified": true,
+      "createdAt": "2026-11-11"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "blog-mmtc-precision-retail",
+      "slug": "designing-precision-retail-mmtc-pamp-boutique",
+      "title": "Designing Precision Retail: Inside the MMTC-PAMP Swiss Bullion Boutique",
+      "excerpt": "How architectural lighting, concealed vault engineering, and custom acoustic millwork bridged 3D visualization and physical execution in Thane.",
+      "content": [
+        "High-value retail demands a rare equilibrium: an atmosphere of quiet hospitality for discerning buyers paired with unobtrusive, institutional-grade security.",
+        "For the MMTC-PAMP flagship boutique in Thane, Mumbai, DESIGNIUM approached the space from first principles—starting with customer circulation choreography and ending with millimeter-accurate custom vitrine fabrication.",
+        "High-CRI directional luminaires were calibrated specifically to render 24-karat gold and minted silver without glare, while acoustic timber fins along the VIP consultation alcove absorb ambient street noise and lend tactile warmth.",
+        "Crucially, every structural partition, vault anchor, and concealed low-voltage conduit was coordinated in 3D before fabrication began, allowing the finished boutique to match the approved architectural render with near-zero site deviation."
+      ],
+      "category": "Interior Design",
+      "coverImage": "/images/projects/mmtc-pamp/mmtc-finished-photo.webp",
+      "author": "Ms. Jagriti",
+      "authorRole": "Director (Interior Designer)",
+      "readTime": "5 min read",
+      "publishedAt": "2026-11-18",
+      "featured": true
+    },
+    {
+      "id": "blog-bim-clash-detection",
+      "slug": "how-bim-clash-detection-eliminates-site-rework",
+      "title": "How BIM Clash Detection Eliminates Costly Site Rework in Turnkey Builds",
+      "excerpt": "Why coordinating HVAC ducts, structural beams, plumbing risers, and recessed ceiling coves in a federated BIM model saves weeks on site.",
+      "content": [
+        "Traditional 2D CAD drafting leaves critical intersections to chance until contractors arrive on site—where a chilled-water duct collides with a structural drop beam or a recessed linear luminaire.",
+        "At DESIGNIUM, our BIM workflow brings architectural, structural, and MEP services into a single coordinated 3D digital twin at LOD 300/350 before slab casting or partition framing commences.",
+        "Automated hard-clash and soft-clearance checks identify spatial conflicts early, while model-driven quantity take-offs (BOQs) give project owners transparent cost certainty prior to tender award.",
+        "For fast-track corporate fit-outs and multi-storey residential developments across Delhi NCR, BIM discipline routinely compresses execution timelines while preserving architectural ceiling heights and design intent."
+      ],
+      "category": "BIM & Tech",
+      "coverImage": "/images/projects/mmtc-pamp/mmtc-plan-view.webp",
+      "author": "Ar. Sintu Kumar",
+      "authorRole": "Senior Architect, BIM Expert",
+      "readTime": "6 min read",
+      "publishedAt": "2026-11-06",
+      "featured": false
+    },
+    {
+      "id": "blog-delhi-ncr-facades",
+      "slug": "sculptural-facades-delhi-ncr-limestone-thermal-comfort",
+      "title": "Sculptural Facades for Delhi NCR: Balancing Limestone, Glazing & Thermal Comfort",
+      "excerpt": "Designing contemporary builder-floor and villa elevations that stay cool in North Indian summers while glowing warmly at dusk.",
+      "content": [
+        "An exterior elevation in Delhi NCR must perform against extreme seasonal amplitudes—45°C summer solar gain, monsoon driving rain, and crisp winter mornings.",
+        "Rather than treating facades as flat decorative skins, our architectural language layers deep recessed balconies, vertical limestone or aluminum louvers, and thermally broken double glazing to cut direct solar heat gain.",
+        "At dusk, concealed linear grazing fixtures wash fluted stone textures and timber-toned soffits in warm 2700K–3000K illumination, turning residential architecture into a calm evening landmark without harsh light spill.",
+        "Every facade is tested through both daylight and dusk photometric renders alongside structural sub-frame detailing prior to site execution."
+      ],
+      "category": "Architecture",
+      "coverImage": "/images/hero/hero-dusk-residence.webp",
+      "author": "Ar. Kuldeep Raghav",
+      "authorRole": "Principal Architect & Founder",
+      "readTime": "5 min read",
+      "publishedAt": "2026-10-24",
+      "featured": false
+    },
+    {
+      "id": "blog-biophilic-corporate-cafeterias",
+      "slug": "transforming-corporate-cafeterias-into-biophilic-hubs",
+      "title": "Transforming Utilitarian Corporate Cafeterias into Biophilic Collaboration Hubs",
+      "excerpt": "Lessons from renovating Jakson Green’s Noida dining floor into a restorative, multi-purpose workplace heart.",
+      "content": [
+        "Corporate cafeterias are often treated as back-of-house afterthoughts—harsh fluorescent grids, echoing tiles, and rigid seating.",
+        "During the renewal of Jakson Green’s headquarters in Noida, our brief was to turn an aging dining hall into an energizing space capable of hosting casual team huddles, town halls, and restorative lunch breaks.",
+        "By introducing warm Scandinavian timber slats, circular acoustic pendant luminaires, zoned banquette seating, and biophilic greenery pockets, the revitalized space dramatically improved acoustic comfort and employee engagement.",
+        "Thoughtful material durability—stain-resistant quartz counters, commercial-grade acoustic baffles, and cleanable matte laminates—ensures the space ages gracefully under heavy daily footfall."
+      ],
+      "category": "Sustainability",
+      "coverImage": "/images/projects/jakson-green/cafe-new-2.webp",
+      "author": "Ms. Jagriti",
+      "authorRole": "Director (Interior Designer)",
+      "readTime": "4 min read",
+      "publishedAt": "2026-10-10",
+      "featured": false
+    },
+    {
+      "id": "blog-six-stage-construction-discipline",
+      "slug": "six-stage-civil-construction-discipline-survey-to-handover",
+      "title": "From Total Station Survey to Turnkey Handover: The 6-Stage Construction Discipline",
+      "excerpt": "A transparent look at the field checkpoints that safeguard structural integrity, timeline adherence, and budget predictability.",
+      "content": [
+        "Exceptional design only fulfills its promise when civil execution is governed by rigorous site engineering.",
+        "Our six-stage construction protocol begins with digital total-station topographic validation and geotechnical investigation before a single foundation footing is excavated.",
+        "Through substructure waterproofing, rebar cage lap-length inspections, brickwork plumb verification, facade weather-coating, and final MEP snagging, DESIGNIUM supervises every milestone on behalf of the client.",
+        "By unifying design authorship and site supervision under one studio, owners avoid the classic blame cycle between consultants and contractors."
+      ],
+      "category": "Construction",
+      "coverImage": "/images/construction/03-rebar.webp",
+      "author": "Mr. Manoj Raghav",
+      "authorRole": "Co-Founder, Managing Director",
+      "readTime": "5 min read",
+      "publishedAt": "2026-09-28",
+      "featured": false
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-disciplines",
+      "category": "Studio & Scope",
+      "question": "What does DESIGNIUM mean by \"Architecture, Interiors, Construction & BIM under one roof\"?",
+      "answer": "Instead of hiring separate architectural consultants, interior stylists, BIM coordinators, and civil contractors who often clash on drawings and timelines, DESIGNIUM integrates all four disciplines under one Principal-led studio. One unified team handles concept design, 3D visualization, BIM clash-free working drawings, civil construction, and turnkey interior handover."
+    },
+    {
+      "id": "faq-locations",
+      "category": "Service Regions",
+      "question": "Do you work only in Delhi NCR or across India?",
+      "answer": "Our studio is headquartered in Delhi NCR (covering South Delhi, Gurugram, Noida, and Faridabad extensively), and we actively execute select commercial, retail, and institutional assignments across India—such as our flagship MMTC-PAMP retail boutique in Thane, Mumbai. Architectural, Interior, and BIM consultancy packages are delivered nationwide."
+    },
+    {
+      "id": "faq-turnkey-vs-design",
+      "category": "Engagement Models",
+      "question": "Can we hire DESIGNIUM only for Architecture / Interior Design, or only for Turnkey Execution?",
+      "answer": "Yes. We offer flexible engagement models: (1) Design & Working Drawing Consultancy (concept, 3D renders, GFC drawings & BOQs), (2) Standalone BIM Modeling & MEP Clash Coordination, or (3) Complete Design-Build Turnkey Execution where we manage materials, labor, site supervision, and final handover."
+    },
+    {
+      "id": "faq-calculator",
+      "category": "Pricing & Budgets",
+      "question": "How accurate is the Estimated Price Calculator on your website?",
+      "answer": "The calculator provides a realistic indicative budget range based on current Delhi NCR construction and interior fit-out market rates across Standard, Premium, and Ultra-Luxury finish specifications. Once you share your plot dimensions or floor plan during an initial consultation, we prepare an itemized Bill of Quantities (BOQ) tailored to your exact site conditions."
+    },
+    {
+      "id": "faq-timelines",
+      "category": "Timelines",
+      "question": "What are typical timelines for a luxury residence or corporate interior project?",
+      "answer": "Concept design and 3D visualization typically take 3–5 weeks depending on project scale. Turnkey corporate or luxury apartment interior fit-outs generally complete within 10–18 weeks, while ground-up residential or commercial civil construction ranges from 10–18 months with milestone tracking at every structural stage."
+    },
+    {
+      "id": "faq-bim",
+      "category": "BIM Solutions",
+      "question": "How does BIM coordination reduce construction cost and delays?",
+      "answer": "By building a clash-checked 3D digital model combining architecture, structure, HVAC, electrical, and plumbing prior to site work, we catch beam-duct collisions and conduit errors on screen rather than chiseling cured concrete on site. Model-linked BOQs also prevent unexpected material shortfalls and contractor variation claims."
+    },
+    {
+      "id": "faq-render-fidelity",
+      "category": "Quality Assurance",
+      "question": "Will the finished space actually look like the 3D renders?",
+      "answer": "Yes—execution fidelity is our signature benchmark. As shown in our MMTC-PAMP Boutique and Jakson Green comparisons, we specify real, locally procurable stones, veneers, acoustic panels, and lighting fixtures inside our 3D models and supervise millwork and site lighting personally so the completed build mirrors the approved render."
+    },
+    {
+      "id": "faq-start",
+      "category": "Getting Started",
+      "question": "How do we start a project with DESIGNIUM?",
+      "answer": "Click \"Start a project\" to submit your site location, approximate area, and requirements—or call/WhatsApp our studio directly. We schedule a discovery call or site visit with Principal Architect Ar. Kuldeep Raghav and our design directors to align on scope, schedule, and feasibility."
+    }
+  ],
+  "updatedAt": "2026-12-03T08:22:39.228Z"
+}
