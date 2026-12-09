@@ -97,6 +97,7 @@ export default function RootLayout({
     'url': 'https://designium.in',
     'telephone': BRAND_DATA.phones[0].raw,
     'email': BRAND_DATA.email,
+    'sameAs': [BRAND_DATA.socials.instagram],
     'address': {
       '@type': 'PostalAddress',
       'streetAddress': BRAND_DATA.address.line1,

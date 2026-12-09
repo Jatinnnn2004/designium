@@ -410,6 +410,29 @@ function ContactFormInner() {
                     </div>
                   </div>
 
+                  {/* Instagram */}
+                  <div className="pt-3 flex items-start gap-3.5">
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#8F3D2A] shrink-0 mt-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                    <div>
+                      <span className="text-[11px] uppercase tracking-wider text-bronze-readable font-semibold block">
+                        Instagram
+                      </span>
+                      <a
+                        href={BRAND_DATA.socials.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2E1A0E] hover:text-[#8F3D2A] transition-colors"
+                      >
+                        <span>{BRAND_DATA.socials.instagramHandle}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+
                   {/* Hours */}
                   <div className="pt-3 flex items-start gap-3.5">
                     <Clock className="w-4 h-4 text-[#8F3D2A] shrink-0 mt-1" />

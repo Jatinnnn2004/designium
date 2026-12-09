@@ -99,7 +99,8 @@ export const BRAND_DATA = {
   },
   socials: {
     facebook: "# [CONFIRM WITH CLIENT]",
-    instagram: "# [CONFIRM WITH CLIENT]",
+    instagram: "https://www.instagram.com/designium.in/",
+    instagramHandle: "@designium.in",
     linkedin: "# [CONFIRM WITH CLIENT]",
     twitter: "# [CONFIRM WITH CLIENT]"
   },

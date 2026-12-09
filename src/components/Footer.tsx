@@ -174,16 +174,21 @@ export default function Footer() {
             </Link>
 
             <div className="mt-6 pt-4 border-t border-[#E5DFDA]/10">
-              <span className="text-[11px] text-[#DFC9BC]/70 block mb-2">Social Channels</span>
-              <div className="flex gap-3 text-xs text-[#E5DFDA]/60">
-                <span title="Facebook [CONFIRM WITH CLIENT]">FB</span>
-                <span>•</span>
-                <span title="Instagram [CONFIRM WITH CLIENT]">IG</span>
-                <span>•</span>
-                <span title="LinkedIn [CONFIRM WITH CLIENT]">LI</span>
-                <span>•</span>
-                <span title="X / Twitter [CONFIRM WITH CLIENT]">X</span>
-              </div>
+              <span className="text-[11px] text-[#DFC9BC]/70 block mb-2">Instagram</span>
+              <a
+                href={BRAND_DATA.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-medium text-[#E5DFDA]/90 hover:text-white transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#B8654F] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>{BRAND_DATA.socials.instagramHandle}</span>
+                <ArrowUpRight className="w-3 h-3 opacity-70" />
+              </a>
             </div>
           </div>
         </div>
