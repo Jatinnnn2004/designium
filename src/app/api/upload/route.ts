@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { getUploadsRoot } from '@/lib/cms-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,7 +77,7 @@ export async function POST(request: NextRequest) {
         .slice(0, 48) || 'upload';
 
     const uniqueName = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${baseName}${ext}`;
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads', folder);
+    const uploadDir = path.join(getUploadsRoot(), folder);
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
     }

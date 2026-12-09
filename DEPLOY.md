@@ -1,53 +1,52 @@
-# DESIGNIUM — Live Server Deployment Guide
+# DESIGNIUM — Live Deployment Guide (Hostinger from GitHub)
 
-This repository contains the full production-ready Next.js 16 application for **DESIGNIUM** (`Architecture | Interior Design | Construction | BIM`).
-
----
-
-## Option A: Instant Cloud Deploy (Vercel — Fastest in front of a Client)
-
-1. Push this repository to GitHub (`git push -u origin main`).
-2. Go to [vercel.com/new](https://vercel.com/new) and **Import** the GitHub repository.
-3. Leave Build Settings as defaults:
-   - **Framework Preset**: Next.js
-   - **Build Command**: `npm run build`
-   - **Install Command**: `npm install`
-4. Add **Environment Variables** (optional):
-   - `NEXT_PUBLIC_SITE_URL` = `https://your-domain.com`
-   - `ADMIN_PASSWORD` = `your-chosen-admin-passcode`
-   - `ENQUIRY_WEBHOOK_URL` = *(optional Google Sheets / CRM webhook)*
-5. Click **Deploy** — live HTTPS URL is ready in ~60 seconds.
-6. Connect your custom domain under **Project Settings → Domains**.
-
-> **Important Note on `/admin` Uploads on Serverless vs VPS**:
-> On serverless platforms (like Vercel), the filesystem is read-only at runtime. All images and CMS changes committed in `src/data/cms-data.json` and `public/uploads/` load cleanly, while live uploads inside `/admin` require a persistent filesystem (Option B or C below).
+This repository is ready for direct GitHub deployment on **Hostinger Business / Cloud Web Hosting** (no VPS required!).
 
 ---
 
-## Option B: Persistent Node Hosting (Railway / Render / DigitalOcean App)
+## Step-by-Step: Deploy Directly on Hostinger from GitHub
 
-Recommended if you want `/admin` live photo/video uploads and project edits to persist directly on the live server:
+> **Plan Check**: Choose **Business Web Hosting** or **Cloud Startup** on Hostinger *(includes Node.js Web Apps; basic PHP-only shared hosting does not run Next.js)*.
 
-1. Connect the GitHub repository to **Railway** or **Render** (Web Service) and attach a persistent volume mounted at `/app/public/uploads` and `/app/src/data`.
-2. Set:
-   - **Build Command**: `npm install && npm run build`
-   - **Start Command**: `npm run start`
-   - **Environment Variables**: `ADMIN_PASSWORD`, `NEXT_PUBLIC_SITE_URL`, `PORT=3000`.
+### 1. Create the Node.js Web App in Hostinger hPanel
+1. Log in to **Hostinger hPanel** → click **Websites** → **Add Website** (or **Web Apps**).
+2. Select **Node.js Web App** and choose your domain (e.g. `designium.in`).
+3. Click **Import Git Repository** / **Continue with GitHub**, authorize GitHub, and select:
+   - **Repository**: `Jatinnnn2004/designium`
+   - **Branch**: `main`
+
+### 2. Confirm Build Settings
+- **Node.js Version**: `20.x` or `22.x`
+- **Root Directory**: `./`
+- **Install Command**: `npm install`
+- **Build Command**: `npm run build`
+- **Start Command**: `npm run start`
+
+### 3. Add Environment Variables (Makes `/admin` Photo & Video Uploads Permanent!)
+In Hostinger hPanel → **Environment Variables**, add:
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://your-domain.com` |
+| `ADMIN_PASSWORD` | `choose-a-strong-passcode` |
+| `CMS_STORAGE_DIR` | `/home/YOUR_HOSTINGER_USERNAME/designium-storage` |
+
+> **Why `CMS_STORAGE_DIR`?**
+> Hostinger puts each GitHub redeploy in a fresh `hbuilds/` folder. Setting `CMS_STORAGE_DIR` saves all `/admin` uploaded photos, videos, projects, reviews, and blog posts in your permanent Hostinger home folder *outside* `hbuilds/`, so nothing is ever lost when you push updates to GitHub.
+> *(Find `YOUR_HOSTINGER_USERNAME` in hPanel → Hosting → File Manager / Account Details, e.g. `u123456789` → `/home/u123456789/designium-storage`.)*
+
+### 4. Click Deploy
+- Wait ~1–2 minutes for Hostinger to install, build, and launch your live website with SSL.
+- Visit `https://your-domain.com` and `https://your-domain.com/admin` (or click **STUDIO CMS ADMIN** in the bottom footer).
 
 ---
 
-## Option C: VPS / Hostinger KVM / Ubuntu Server (PM2 + Nginx)
-
+## Updating Your Website Later
+Whenever you edit code on your Mac:
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git designium
-cd designium
-cp .env.example .env.local
-# Edit .env.local to set ADMIN_PASSWORD and NEXT_PUBLIC_SITE_URL
-
-npm install
-npm run build
-npx pm2 start npm --name "designium" -- start
-npx pm2 save
+cd /Users/jatinkumar39/Downloads/designium
+git add .
+git commit -m "update: describe your change"
+git push
 ```
-
-Point Nginx reverse proxy (`proxy_pass http://127.0.0.1:3000;`) to port `3000` and enable SSL with `certbot --nginx`.
+Hostinger will automatically redeploy from GitHub while keeping all your `/admin` photos, videos, and content safe in `CMS_STORAGE_DIR`.

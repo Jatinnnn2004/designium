@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { getPersistentStorageRoot } from '@/lib/cms-server';
 
 interface EstimateData {
   service: string;
@@ -87,17 +88,18 @@ export async function POST(request: Request) {
       }
     }
 
-    // 4. Local dev fallback (ONLY in development, never in read-only production environments like Vercel)
-    if (process.env.NODE_ENV === 'development') {
+    // 4. Local or persistent storage fallback (when CMS_STORAGE_DIR is set or in development)
+    const persistentRoot = getPersistentStorageRoot();
+    if (persistentRoot || process.env.NODE_ENV === 'development') {
       try {
-        const dataDir = path.join(process.cwd(), 'src', 'data');
-        if (!fs.existsSync(dataDir)) {
-          fs.mkdirSync(dataDir, { recursive: true });
+        const dataDir = persistentRoot || path.join(process.cwd(), 'src', 'data');
+        if (!fs.existsSync(/*turbopackIgnore: true*/ dataDir)) {
+          fs.mkdirSync(/*turbopackIgnore: true*/ dataDir, { recursive: true });
         }
         const filePath = path.join(dataDir, 'enquiries.json');
         let enquiries: ContactSubmission[] = [];
-        if (fs.existsSync(filePath)) {
-          const fileContent = fs.readFileSync(filePath, 'utf-8');
+        if (fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
+          const fileContent = fs.readFileSync(/*turbopackIgnore: true*/ filePath, 'utf-8');
           try {
             enquiries = JSON.parse(fileContent);
           } catch {
@@ -105,7 +107,7 @@ export async function POST(request: Request) {
           }
         }
         enquiries.unshift(submission);
-        fs.writeFileSync(filePath, JSON.stringify(enquiries, null, 2), 'utf-8');
+        fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(enquiries, null, 2), 'utf-8');
       } catch (saveErr) {
         console.warn('Local dev file save skipped:', saveErr);
       }

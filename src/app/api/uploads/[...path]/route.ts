@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { getUploadsRoot } from '@/lib/cms-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,20 +27,35 @@ export async function GET(
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
 
-  const uploadsRoot = path.resolve(process.cwd(), 'public', 'uploads');
-  const resolved = path.resolve(uploadsRoot, ...segments);
+  const primaryRoot = path.resolve(getUploadsRoot());
+  const fallbackRoot = path.resolve(process.cwd(), 'public', 'uploads');
 
-  if (!resolved.startsWith(uploadsRoot + path.sep)) {
+  const resolveSafe = (root: string) => {
+    const candidate = path.resolve(root, ...segments);
+    if (!candidate.startsWith(root + path.sep)) return null;
+    if (
+      fs.existsSync(/*turbopackIgnore: true*/ candidate) &&
+      fs.statSync(/*turbopackIgnore: true*/ candidate).isFile()
+    ) {
+      return candidate;
+    }
+    return null;
+  };
+
+  // Check primary persistent storage first, then fallback to repo public/uploads
+  const primaryCheck = path.resolve(primaryRoot, ...segments);
+  if (!primaryCheck.startsWith(primaryRoot + path.sep)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
-  if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
+  const resolved = resolveSafe(primaryRoot) || resolveSafe(fallbackRoot);
+  if (!resolved) {
     return NextResponse.json({ error: 'File not found' }, { status: 404 });
   }
 
   const ext = path.extname(resolved).toLowerCase();
   const contentType = MIME_MAP[ext] || 'application/octet-stream';
-  const stat = fs.statSync(resolved);
+  const stat = fs.statSync(/*turbopackIgnore: true*/ resolved);
   const range = request.headers.get('range');
 
   // Support HTTP byte-range requests for smooth HTML5 video playback
@@ -49,7 +65,7 @@ export async function GET(
       const start = parseInt(match[1], 10);
       const end = match[2] ? Math.min(parseInt(match[2], 10), stat.size - 1) : stat.size - 1;
       const chunkSize = end - start + 1;
-      const fd = fs.openSync(resolved, 'r');
+      const fd = fs.openSync(/*turbopackIgnore: true*/ resolved, 'r');
       const chunk = Buffer.alloc(chunkSize);
       fs.readSync(fd, chunk, 0, chunkSize, start);
       fs.closeSync(fd);
@@ -67,7 +83,7 @@ export async function GET(
     }
   }
 
-  const fileBuffer = fs.readFileSync(resolved);
+  const fileBuffer = fs.readFileSync(/*turbopackIgnore: true*/ resolved);
   return new NextResponse(fileBuffer, {
     status: 200,
     headers: {
