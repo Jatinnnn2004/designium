@@ -24,6 +24,8 @@ export interface PageMediaItem {
   title: string;
   caption: string;
   location?: string;
+  category?: ProjectItem['category'];
+  discipline?: 'Interior' | 'Exterior' | 'Both';
   createdAt: string;
 }
 

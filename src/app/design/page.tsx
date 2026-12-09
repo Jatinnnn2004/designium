@@ -173,6 +173,21 @@ export default function DesignPage() {
         </div>
       </section>
 
+      {/* Uploaded Design Photos & Videos (Filtered by Discipline & Category) */}
+      <PageMediaGallery
+        page="design"
+        selectedCategory={selectedCategory}
+        selectedDiscipline={selectedDiscipline}
+        kicker="Design Studio Media"
+        heading={
+          selectedCategory === 'All'
+            ? 'Interior & Architecture Media Gallery'
+            : `${selectedCategory} — Photos & Videos`
+        }
+        subtitle="Curated design photographs, material walkthroughs, and spatial showcase reels."
+        bgClass="bg-[#FAF8F5]"
+      />
+
       {/* ============================================================== */}
       {/* 3. INTERACTIVE SLIDER COMPARISONS (MMTC-PAMP & Jakson Cafe)    */}
       {/* ============================================================== */}
@@ -444,15 +459,6 @@ export default function DesignPage() {
           )}
         </div>
       </section>
-
-      {/* Uploaded Design Photos & Videos from Admin */}
-      <PageMediaGallery
-        page="design"
-        kicker="Design Studio Reels"
-        heading="Interior &amp; Architecture Media Gallery"
-        subtitle="Curated design photographs, material walkthroughs, and spatial showcase reels."
-        bgClass="bg-[#F7F4F1]"
-      />
 
       {/* CTA Band */}
       <ProjectCtaBand

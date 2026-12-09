@@ -85,11 +85,14 @@ export default function AdminDashboard({
   const [activeTab, setActiveTab] = useState<AdminTab>('work');
   const [workSubView, setWorkSubView] = useState<WorkSubView>('projects');
   const [projectPageFilter, setProjectPageFilter] = useState<'all' | 'featured' | 'design' | 'construction'>('all');
+  const [projectCategoryFilter, setProjectCategoryFilter] = useState<'All' | ProjectItem['category']>('All');
   const [selectedProjectId, setSelectedProjectId] = useState<string>(projects[0]?.id || PROJECTS[0]?.id || '');
 
-  // Page-by-page filter for both Existing Page Slots and Uploaded Page Photos/Videos
+  // Page-by-page + Category filter for Existing Page Slots & Uploaded Page Photos/Videos
   const [slotPageFilter, setSlotPageFilter] = useState<PageFilter>('all');
-  const [mediaPageFilter, setMediaPageFilter] = useState<PageFilter>('construction');
+  const [mediaPageFilter, setMediaPageFilter] = useState<PageFilter>('design');
+  const [mediaCategoryFilter, setMediaCategoryFilter] = useState<'All' | ProjectItem['category']>('All');
+  const [mediaDisciplineFilter, setMediaDisciplineFilter] = useState<'All' | 'Interior' | 'Exterior'>('All');
 
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -171,24 +174,26 @@ export default function AdminDashboard({
 
   // Filtered projects for sidebar
   const filteredProjects = useMemo(() => {
-    if (projectPageFilter === 'featured') return draftProjects.filter((p) => p.featured);
-    if (projectPageFilter === 'design') {
-      return draftProjects.filter(
-        (p) => p.discipline === 'Interior' || p.discipline === 'Exterior' || p.discipline === 'Both'
-      );
-    }
-    if (projectPageFilter === 'construction') {
-      return draftProjects.filter(
-        (p) =>
+    return draftProjects.filter((p) => {
+      if (projectCategoryFilter !== 'All' && p.category !== projectCategoryFilter) {
+        return false;
+      }
+      if (projectPageFilter === 'featured') return p.featured;
+      if (projectPageFilter === 'design') {
+        return p.discipline === 'Interior' || p.discipline === 'Exterior' || p.discipline === 'Both';
+      }
+      if (projectPageFilter === 'construction') {
+        return (
           p.discipline === 'Construction' ||
           p.discipline === 'Exterior' ||
           p.discipline === 'Both' ||
           p.id === 'city-tower' ||
           p.id === 'residential-elevations'
-      );
-    }
-    return draftProjects;
-  }, [draftProjects, projectPageFilter]);
+        );
+      }
+      return true;
+    });
+  }, [draftProjects, projectPageFilter, projectCategoryFilter]);
 
   const activeProject = useMemo(() => {
     return (
@@ -212,17 +217,21 @@ export default function AdminDashboard({
   const handleAddProject = () => {
     const id = `project-${Date.now()}`;
     const defaultAsset = getImage('hero_dusk_residence', 'New Designium Project');
+    const initialCategory: ProjectItem['category'] =
+      projectCategoryFilter !== 'All' ? projectCategoryFilter : 'Luxury Residential';
+    const initialDiscipline: ProjectItem['discipline'] =
+      projectPageFilter === 'construction' ? 'Construction' : 'Interior';
     const newProject: ProjectItem = {
       id,
       slug: id,
-      title: 'New Architectural Project',
+      title: `New ${initialCategory} Project`,
       clientSubtitle: 'Client / Typology Subtitle',
       location: 'Delhi NCR',
-      category: 'Luxury Residential',
-      discipline: 'Interior',
+      category: initialCategory,
+      discipline: initialDiscipline,
       description: 'Describe the architectural vision, spatial planning, materials, and execution details.',
       scope: ['Architecture & Consultancy', 'Interior Design', 'Turnkey Execution'],
-      featured: false,
+      featured: projectPageFilter === 'featured',
       heroImage: { ...defaultAsset, alt: 'New Architectural Project' },
       gallery: [{ ...defaultAsset, alt: 'Project Highlight 1', caption: 'Project Highlight 1' }],
     };
@@ -232,7 +241,6 @@ export default function AdminDashboard({
       projects: [newProject, ...(prev.projects || PROJECTS)],
     }));
     setSelectedProjectId(id);
-    setProjectPageFilter('all');
   };
 
   const handleDeleteProject = (projectId: string) => {
@@ -245,6 +253,19 @@ export default function AdminDashboard({
   };
 
   const handleAddPageMedia = (targetPage: SitePageKey, mediaType: 'image' | 'video' = 'image') => {
+    const resolvedCategory: ProjectItem['category'] | undefined =
+      targetPage === 'design'
+        ? mediaCategoryFilter !== 'All'
+          ? mediaCategoryFilter
+          : 'Fitness'
+        : undefined;
+    const resolvedDiscipline: PageMediaItem['discipline'] | undefined =
+      targetPage === 'design'
+        ? mediaDisciplineFilter !== 'All'
+          ? mediaDisciplineFilter
+          : 'Interior'
+        : undefined;
+
     const newItem: PageMediaItem = {
       id: `media-${Date.now()}`,
       page: targetPage,
@@ -254,10 +275,12 @@ export default function AdminDashboard({
         targetPage === 'construction'
           ? 'On-Site Construction Update'
           : targetPage === 'design'
-            ? 'Interior / Architectural Highlight'
+            ? `${resolvedCategory || 'Interior'} Design Showcase`
             : 'Studio Showcase Media',
       caption: 'Upload a real photo or video file using the button above.',
       location: 'Delhi NCR',
+      category: resolvedCategory,
+      discipline: resolvedDiscipline,
       createdAt: new Date().toISOString().slice(0, 10),
     };
     updateDraft((prev) => ({
@@ -272,9 +295,23 @@ export default function AdminDashboard({
   }, [slotPageFilter]);
 
   const filteredPageMedia = useMemo(() => {
-    if (mediaPageFilter === 'all') return draftPageMedia;
-    return draftPageMedia.filter((m) => m.page === mediaPageFilter);
-  }, [draftPageMedia, mediaPageFilter]);
+    return draftPageMedia.filter((m) => {
+      if (mediaPageFilter !== 'all' && m.page !== mediaPageFilter) return false;
+      if (mediaPageFilter === 'design' && mediaCategoryFilter !== 'All' && m.category !== mediaCategoryFilter) {
+        return false;
+      }
+      if (
+        mediaPageFilter === 'design' &&
+        mediaDisciplineFilter !== 'All' &&
+        m.discipline &&
+        m.discipline !== 'Both' &&
+        m.discipline !== mediaDisciplineFilter
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [draftPageMedia, mediaPageFilter, mediaCategoryFilter, mediaDisciplineFilter]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -331,7 +368,7 @@ export default function AdminDashboard({
   }
 
   return (
-    <div className="pt-20 pb-24 min-h-screen bg-[#F7F4F1]">
+    <div className="pt-24 pb-24 min-h-screen bg-[#F7F4F1]">
       {/* Non-clipping Control Header */}
       <div className="bg-[#FAF8F5] border-b border-[#2E1A0E]/10 shadow-2xs">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -507,6 +544,27 @@ export default function AdminDashboard({
                         {f.label}
                       </button>
                     ))}
+                  </div>
+
+                  {/* Filter projects by category */}
+                  <div>
+                    <label className="text-[10px] uppercase tracking-wider font-semibold text-bronze-readable block mb-1">
+                      Filter by Category
+                    </label>
+                    <select
+                      value={projectCategoryFilter}
+                      onChange={(e) =>
+                        setProjectCategoryFilter(e.target.value as 'All' | ProjectItem['category'])
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#2E1A0E]/12 text-xs font-medium text-[#2E1A0E]"
+                    >
+                      <option value="All">All Categories ({draftProjects.length})</option>
+                      {PROJECT_CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat} ({draftProjects.filter((p) => p.category === cat).length})
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <div className="space-y-2 max-h-[640px] overflow-y-auto pr-1">
@@ -1024,7 +1082,7 @@ export default function AdminDashboard({
 
               {/* Page Filter Pills */}
               <div className="pt-3 border-t border-[#2E1A0E]/10 flex flex-wrap items-center gap-2">
-                {(['construction', 'design', 'home', 'bim', 'all'] as PageFilter[]).map((pageKey) => {
+                {(['design', 'construction', 'home', 'bim', 'all'] as PageFilter[]).map((pageKey) => {
                   const count =
                     pageKey === 'all'
                       ? draftPageMedia.length
@@ -1045,6 +1103,57 @@ export default function AdminDashboard({
                   );
                 })}
               </div>
+
+              {/* Design Page Category & Discipline Filter */}
+              {mediaPageFilter === 'design' && (
+                <div className="pt-3 border-t border-[#2E1A0E]/8 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-bronze-readable mr-1">
+                      Discipline:
+                    </span>
+                    {(
+                      [
+                        { id: 'All', label: 'All Disciplines' },
+                        { id: 'Interior', label: 'Interior Design' },
+                        { id: 'Exterior', label: 'Architecture & Consultancy' },
+                      ] as const
+                    ).map((d) => (
+                      <button
+                        key={d.id}
+                        type="button"
+                        onClick={() => setMediaDisciplineFilter(d.id)}
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors ${
+                          mediaDisciplineFilter === d.id
+                            ? 'bg-[#8F3D2A] text-white'
+                            : 'bg-[#FAF8F5] text-[#2E1A0E] border border-[#2E1A0E]/10'
+                        }`}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-bronze-readable mr-1">
+                      Category:
+                    </span>
+                    {(['All', ...PROJECT_CATEGORIES] as const).map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setMediaCategoryFilter(cat)}
+                        className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
+                          mediaCategoryFilter === cat
+                            ? 'bg-[#2E1A0E] text-white'
+                            : 'bg-[#FAF8F5] text-[#2B2B2B] border border-[#2E1A0E]/10 hover:border-[#8F3D2A]'
+                        }`}
+                      >
+                        {cat === 'All' ? 'All Categories' : cat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {filteredPageMedia.length === 0 ? (
@@ -1154,6 +1263,63 @@ export default function AdminDashboard({
                           className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#2E1A0E]/12 text-xs text-[#2E1A0E]"
                         />
                       </div>
+
+                      {item.page === 'design' && (
+                        <>
+                          <div>
+                            <label className="text-[10px] uppercase tracking-wider font-semibold text-bronze-readable block mb-1">
+                              Design Category
+                            </label>
+                            <select
+                              value={item.category || 'Fitness'}
+                              onChange={(e) =>
+                                updateDraft((prev) => ({
+                                  ...prev,
+                                  pageMedia: (prev.pageMedia || []).map((m) =>
+                                    m.id === item.id
+                                      ? { ...m, category: e.target.value as ProjectItem['category'] }
+                                      : m
+                                  ),
+                                }))
+                              }
+                              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#2E1A0E]/12 text-xs text-[#2E1A0E]"
+                            >
+                              {PROJECT_CATEGORIES.map((cat) => (
+                                <option key={cat} value={cat}>
+                                  {cat}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="text-[10px] uppercase tracking-wider font-semibold text-bronze-readable block mb-1">
+                              Discipline
+                            </label>
+                            <select
+                              value={item.discipline || 'Interior'}
+                              onChange={(e) =>
+                                updateDraft((prev) => ({
+                                  ...prev,
+                                  pageMedia: (prev.pageMedia || []).map((m) =>
+                                    m.id === item.id
+                                      ? {
+                                          ...m,
+                                          discipline: e.target.value as PageMediaItem['discipline'],
+                                        }
+                                      : m
+                                  ),
+                                }))
+                              }
+                              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#2E1A0E]/12 text-xs text-[#2E1A0E]"
+                            >
+                              <option value="Interior">Interior Design</option>
+                              <option value="Exterior">Architecture &amp; Consultancy</option>
+                              <option value="Both">Both</option>
+                            </select>
+                          </div>
+                        </>
+                      )}
                     </div>
 
                     <input

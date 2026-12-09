@@ -10,6 +10,8 @@ import { Film, Image as ImageIcon, MapPin } from 'lucide-react';
 
 interface PageMediaGalleryProps {
   page: SitePageKey;
+  selectedCategory?: string;
+  selectedDiscipline?: string;
   kicker?: string;
   heading?: string;
   subtitle?: string;
@@ -18,6 +20,8 @@ interface PageMediaGalleryProps {
 
 export default function PageMediaGallery({
   page,
+  selectedCategory = 'All',
+  selectedDiscipline = 'All',
   kicker = 'Studio Field Media',
   heading = 'Photos & Site Walkthrough Videos',
   subtitle = 'Real progress photographs and walkthrough reels uploaded from active projects.',
@@ -25,7 +29,25 @@ export default function PageMediaGallery({
 }: PageMediaGalleryProps) {
   const { pageMedia } = useCms();
 
-  const items = (pageMedia || []).filter((item) => item.page === page && item.url);
+  const items = (pageMedia || []).filter((item) => {
+    if (item.page !== page || !item.url) return false;
+    if (selectedCategory !== 'All' && item.category && item.category !== selectedCategory) {
+      return false;
+    }
+    if (selectedCategory !== 'All' && !item.category) {
+      return false;
+    }
+    if (
+      selectedDiscipline !== 'All' &&
+      item.discipline &&
+      item.discipline !== 'Both' &&
+      item.discipline !== selectedDiscipline
+    ) {
+      return false;
+    }
+    return true;
+  });
+
   if (items.length === 0) return null;
 
   return (
@@ -81,6 +103,11 @@ export default function PageMediaGallery({
                       </>
                     )}
                   </div>
+                  {item.category && (
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#F7F4F1]/90 backdrop-blur-md text-[#8F3D2A] text-[10px] font-semibold uppercase tracking-wider pointer-events-none">
+                      {item.category}
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-6 space-y-2">
