@@ -88,8 +88,8 @@ export default function DesignPage() {
           </div>
 
           {/* Primary Discipline Tabs (Interior | Architecture & Consultancy) */}
-          <div className="mt-12 flex flex-col md:flex-row md:items-center justify-between gap-6 border-t border-[#2E1A0E]/10 pt-8">
-            <div className="flex flex-wrap items-center gap-2 bg-[#E5DFDA]/70 p-1.5 rounded-full border border-[#2E1A0E]/10 w-fit">
+          <div className="mt-10 sm:mt-12 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 border-t border-[#2E1A0E]/10 pt-6 sm:pt-8">
+            <div className="flex flex-wrap sm:inline-flex items-center gap-1.5 sm:gap-2 bg-[#E5DFDA]/70 p-1.5 rounded-2xl sm:rounded-full border border-[#2E1A0E]/10 w-full sm:w-fit">
               {(['All', 'Interior', 'Exterior'] as DisciplineFilter[]).map((tab) => (
                 <button
                   key={tab}
@@ -98,7 +98,7 @@ export default function DesignPage() {
                     setSelectedDiscipline(tab);
                     setSelectedCategory('All');
                   }}
-                  className={`px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 ${
+                  className={`flex-1 sm:flex-initial text-center px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap transition-all duration-300 ${
                     selectedDiscipline === tab
                       ? 'bg-[#2E1A0E] text-white shadow-md'
                       : 'text-[#2B2B2B] hover:text-[#8F3D2A]'

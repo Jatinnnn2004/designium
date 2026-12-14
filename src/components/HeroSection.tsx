@@ -204,7 +204,7 @@ export default function HeroSection() {
             setRevealPercent(0);
             setCycle((c) => c + 1);
           }}
-          className="absolute bottom-8 right-6 sm:right-12 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-[#DFC9BC]/25 text-xs uppercase tracking-wider text-[#DFC9BC] hover:bg-[#B8654F] hover:text-white transition-colors"
+          className="absolute bottom-6 left-6 sm:left-auto sm:bottom-8 sm:right-24 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-[#DFC9BC]/25 text-[11px] sm:text-xs uppercase tracking-wider text-[#DFC9BC] hover:bg-[#B8654F] hover:text-white transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Replay Blueprint Reveal</span>

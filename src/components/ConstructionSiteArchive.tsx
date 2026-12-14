@@ -83,29 +83,29 @@ export default function ConstructionSiteArchive() {
             </p>
           </div>
 
-          <div className="inline-flex p-1.5 rounded-full bg-[#F7F4F1] border border-[#2E1A0E]/10 self-start lg:self-end shrink-0">
+          <div className="flex flex-wrap sm:inline-flex gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[#F7F4F1] border border-[#2E1A0E]/10 w-full sm:w-fit self-start lg:self-end shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab('photos')}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs tracking-wider uppercase font-medium transition-all ${
+              className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs tracking-wider uppercase font-medium whitespace-nowrap transition-all ${
                 activeTab === 'photos'
                   ? 'bg-[#2E1A0E] text-white shadow-sm'
                   : 'text-[#2E1A0E]/75 hover:text-[#2E1A0E]'
               }`}
             >
-              <Camera className="w-3.5 h-3.5" />
+              <Camera className="w-3.5 h-3.5 shrink-0" />
               <span>Site Photos ({SITE_ARCHIVE_PHOTOS.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('videos')}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs tracking-wider uppercase font-medium transition-all ${
+              className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs tracking-wider uppercase font-medium whitespace-nowrap transition-all ${
                 activeTab === 'videos'
                   ? 'bg-[#B8654F] text-white shadow-sm'
                   : 'text-[#2E1A0E]/75 hover:text-[#2E1A0E]'
               }`}
             >
-              <Film className="w-3.5 h-3.5" />
+              <Film className="w-3.5 h-3.5 shrink-0" />
               <span>Walkthrough Videos ({SITE_ARCHIVE_VIDEOS.length})</span>
             </button>
           </div>
