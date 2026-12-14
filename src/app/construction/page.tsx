@@ -14,6 +14,7 @@ import { isDynamicImageSrc } from '@/lib/cms-merge';
 import ProjectLightbox from '@/components/ProjectLightbox';
 import ProjectCtaBand from '@/components/ProjectCtaBand';
 import PageMediaGallery from '@/components/PageMediaGallery';
+import ConstructionSiteArchive from '@/components/ConstructionSiteArchive';
 import { 
   Building2, 
   HardHat, 
@@ -595,6 +596,11 @@ export default function ConstructionPage() {
           </div>
         </div>
       </section>
+
+      {/* ============================================================== */}
+      {/* 4C. REAL SITE EXECUTION ARCHIVE (36 Photos & 15 Videos)        */}
+      {/* ============================================================== */}
+      <ConstructionSiteArchive />
 
       {/* ============================================================== */}
       {/* 5. INTERIOR FIT-OUT EXECUTION (Jakson, Dibber, Shair House)    */}
