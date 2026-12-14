@@ -190,6 +190,7 @@ export default function ConstructionSiteArchive() {
                   key={activeVideo.id}
                   src={activeVideo.src}
                   controls
+                  muted
                   playsInline
                   preload="metadata"
                   className="w-full h-full object-contain"

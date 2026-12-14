@@ -119,6 +119,7 @@ export default function ImageUploadControl({
             <video
               src={currentSrc}
               controls
+              muted
               playsInline
               className="w-full h-full object-cover bg-black"
             />

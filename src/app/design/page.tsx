@@ -3,6 +3,11 @@
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { ProjectItem } from '@/data/projects';
+import {
+  DESIGN_DELIVERY_STAGES,
+  DESIGN_SCOPE_PILLARS,
+  DESIGN_WORKFLOW_STEPS
+} from '@/data/design-process';
 import { useCms } from '@/components/CmsProvider';
 import { isDynamicImageSrc } from '@/lib/cms-merge';
 import ProjectCard from '@/components/ProjectCard';
@@ -15,7 +20,8 @@ import {
   Layers, 
   MapPin, 
   CheckCircle2, 
-  ArrowUpRight 
+  ArrowUpRight,
+  Compass
 } from 'lucide-react';
 
 type DisciplineFilter = 'All' | 'Interior' | 'Exterior';
@@ -457,6 +463,148 @@ export default function DesignPage() {
               </div>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 5. INTERIOR & ARCHITECTURAL DESIGN STEPS (Company Profile PDF) */}
+      {/* ============================================================== */}
+      <section className="py-24 lg:py-32 bg-[#FAF8F5] border-t border-[#2E1A0E]/8">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-16">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl space-y-3">
+              <span className="editorial-kicker text-terracotta-readable inline-flex items-center gap-2">
+                <Compass className="w-3.5 h-3.5 text-[#B8654F]" />
+                <span>Design &amp; Interior Methodology</span>
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#2E1A0E]">
+                From Concept Brief to Handover in 6 Steps
+              </h2>
+              <p className="text-sm sm:text-base text-bronze-readable font-light leading-relaxed">
+                As a multi-professional studio under one roof, DESIGNIUM rationalizes coordination between interior architecture, specialized engineering, tendering, and site execution—reducing delivery timelines and safeguarding your budget.
+              </p>
+            </div>
+
+            <div className="bg-white px-5 py-4 rounded-2xl border border-[#2E1A0E]/10 shadow-xs shrink-0 max-w-sm">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-terracotta-readable">
+                Single-Roof Delivery Framework
+              </p>
+              <p className="text-xs text-[#2B2B2B]/80 font-light mt-1 leading-relaxed">
+                Structured across Stage I (Planning &amp; Tenders), Stage II (Design &amp; Engineering Coordination), and Stage III (Owner Supervision).
+              </p>
+            </div>
+          </div>
+
+          {/* 3 Stage Summary Strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {DESIGN_DELIVERY_STAGES.map((stageItem) => (
+              <div
+                key={stageItem.stage}
+                className="bg-[#2E1A0E] text-white p-7 rounded-3xl shadow-md space-y-3"
+              >
+                <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-[#DFC9BC] text-[10px] font-semibold uppercase tracking-widest">
+                  {stageItem.stage}
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-white">
+                  {stageItem.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E5DFDA]/85 font-light leading-relaxed">
+                  {stageItem.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* 6-Step Interior & Architecture Process Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DESIGN_WORKFLOW_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="bg-white p-7 sm:p-8 rounded-3xl border border-[#2E1A0E]/10 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between space-y-6"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-[#E5DFDA] text-[#8F3D2A]">
+                      {item.stage} • {item.stageLabel}
+                    </span>
+                    <span className="font-serif text-3xl font-light text-[#63483A]/45">
+                      {item.step}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-normal text-[#2E1A0E] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <ul className="space-y-2 pt-4 border-t border-[#2E1A0E]/8">
+                  {item.deliverables.map((deliverable) => (
+                    <li
+                      key={deliverable}
+                      className="flex items-start gap-2 text-xs text-[#2B2B2B]/90"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#B8654F] shrink-0 mt-0.5" />
+                      <span>{deliverable}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 6. SPECIALIZED INTERIOR & CONSULTANCY SCOPE (Company Profile)  */}
+      {/* ============================================================== */}
+      <section className="py-24 lg:py-32 bg-[#F7F4F1] border-t border-[#2E1A0E]/8">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-14">
+          <div className="max-w-3xl space-y-2">
+            <span className="editorial-kicker text-terracotta-readable">
+              Multidisciplinary Scope
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#2E1A0E]">
+              Interior Architecture, Technical Services &amp; Control
+            </h2>
+            <p className="text-sm sm:text-base text-bronze-readable font-light leading-relaxed">
+              Every specialized discipline—from illumination and custom furniture to kitchen engineering, acoustics, bid comparison, and payment certification—is managed cleanly under one roof.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {DESIGN_SCOPE_PILLARS.map((pillar) => (
+              <div
+                key={pillar.id}
+                className="bg-white p-8 rounded-3xl border border-[#2E1A0E]/10 shadow-xs space-y-5 flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <span className="inline-block text-[10px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-[#E5DFDA] text-[#8F3D2A]">
+                    {pillar.stageBadge}
+                  </span>
+                  <h3 className="font-serif text-2xl font-normal text-[#2E1A0E]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#2B2B2B]/75 font-light leading-relaxed">
+                    {pillar.subtitle}
+                  </p>
+                </div>
+
+                <ul className="space-y-2.5 pt-4 border-t border-[#2E1A0E]/8">
+                  {pillar.items.map((entry) => (
+                    <li
+                      key={entry}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[#2B2B2B]/90"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#B8654F] shrink-0 mt-0.5" />
+                      <span>{entry}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

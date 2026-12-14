@@ -250,6 +250,62 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
+
+            {/* Specialist Structural & Survey Consultants */}
+            <div className="bg-white p-8 sm:p-10 rounded-3xl border border-[#2E1A0E]/10 shadow-sm space-y-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#E5DFDA] text-[#8F3D2A] flex items-center justify-center font-bold">
+                  C
+                </div>
+                <div>
+                  <h3 className="font-serif text-2xl font-normal text-[#2E1A0E]">
+                    Specialist Consultants
+                  </h3>
+                  <p className="text-xs text-bronze-readable font-medium uppercase tracking-wider">
+                    Structure, Surveying &amp; Leveling
+                  </p>
+                </div>
+              </div>
+
+              <ul className="space-y-3 divide-y divide-[#2E1A0E]/8 pt-2">
+                {EXTENDED_TEAM.consultants.map((consultant, idx) => (
+                  <li key={idx} className="pt-3 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm text-[#2B2B2B]">
+                    <span className="font-medium">{consultant.name}</span>
+                    <span className="text-xs text-[#8F3D2A] font-semibold uppercase tracking-wider">
+                      {consultant.domain}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Associated Architecture Firms */}
+            <div className="bg-white p-8 sm:p-10 rounded-3xl border border-[#2E1A0E]/10 shadow-sm space-y-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#DFC9BC] text-[#2E1A0E] flex items-center justify-center font-bold">
+                  F
+                </div>
+                <div>
+                  <h3 className="font-serif text-2xl font-normal text-[#2E1A0E]">
+                    Associated Architecture Firms
+                  </h3>
+                  <p className="text-xs text-bronze-readable font-medium uppercase tracking-wider">
+                    Allied Practice Partners
+                  </p>
+                </div>
+              </div>
+
+              <ul className="space-y-3 divide-y divide-[#2E1A0E]/8 pt-2">
+                {EXTENDED_TEAM.alliedFirms.map((firm, idx) => (
+                  <li key={idx} className="pt-3 first:pt-0 flex items-center justify-between text-sm text-[#2B2B2B]">
+                    <span className="font-medium">{firm}</span>
+                    <span className="text-xs text-[#8F3D2A] font-semibold uppercase tracking-wider">
+                      Associated Studio
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

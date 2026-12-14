@@ -76,6 +76,7 @@ export default function PageMediaGallery({
                     <video
                       src={item.url}
                       controls
+                      muted
                       playsInline
                       preload="metadata"
                       className="w-full h-full object-cover"
