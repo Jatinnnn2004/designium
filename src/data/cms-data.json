@@ -3,6 +3,43 @@
   "projectOverrides": {},
   "projects": [
     {
+      "id": "project-1796814608373",
+      "slug": "project-1796814608373",
+      "title": "House of beast",
+      "clientSubtitle": "Client / Typology Subtitle",
+      "location": "Delhi NCR",
+      "category": "Fitness",
+      "discipline": "Interior",
+      "description": "Describe the architectural vision, spatial planning, materials, and execution details.",
+      "scope": [
+        "Architecture & Consultancy",
+        "Interior Design",
+        "Turnkey Execution"
+      ],
+      "featured": true,
+      "heroImage": {
+        "src": "/api/uploads/work/1796814760199-jjqcp-unnamed.jpg",
+        "thumb": "/api/uploads/work/1796814760199-jjqcp-unnamed.jpg",
+        "width": 1162,
+        "height": 1280,
+        "thumb_width": 800,
+        "thumb_height": 881,
+        "alt": "New Architectural Project"
+      },
+      "gallery": [
+        {
+          "src": "/api/uploads/work/1796814770970-kom2p-unnamed.jpg",
+          "thumb": "/api/uploads/work/1796814770970-kom2p-unnamed.jpg",
+          "width": 1162,
+          "height": 1280,
+          "thumb_width": 800,
+          "thumb_height": 881,
+          "alt": "Project Highlight 1",
+          "caption": "Project Highlight 1"
+        }
+      ]
+    },
+    {
       "id": "residential-elevations",
       "slug": "residential-elevations-delhi-ncr",
       "title": "Luxury Residential Facades",
@@ -818,7 +855,20 @@
       ]
     }
   ],
-  "pageMedia": [],
+  "pageMedia": [
+    {
+      "id": "media-1796814415604",
+      "page": "design",
+      "mediaType": "image",
+      "url": "/api/uploads/design/1796814521828-5avy8-p47-img2.jpeg",
+      "title": "Gym ",
+      "caption": "Upload a real photo or video file using the button above.",
+      "location": "Delhi NCR",
+      "category": "Fitness",
+      "discipline": "Interior",
+      "createdAt": "2026-12-09"
+    }
+  ],
   "team": [
     {
       "id": "ar-kuldeep-raghav",
@@ -1170,5 +1220,5 @@
       "answer": "Click \"Start a project\" to submit your site location, approximate area, and requirements—or call/WhatsApp our studio directly. We schedule a discovery call or site visit with Principal Architect Ar. Kuldeep Raghav and our design directors to align on scope, schedule, and feasibility."
     }
   ],
-  "updatedAt": "2026-12-03T08:22:39.228Z"
+  "updatedAt": "2026-12-09T11:12:53.168Z"
 }
