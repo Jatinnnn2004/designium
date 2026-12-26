@@ -108,9 +108,9 @@ export default function HomePage() {
       {/* ============================================================== */}
       {/* 3. FOUR CORE SERVICE CARDS                                      */}
       {/* ============================================================== */}
-      <section className="py-24 lg:py-32 bg-[#FAF8F5]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <section className="py-16 sm:py-24 lg:py-32 bg-[#FAF8F5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4 sm:gap-6">
             <div>
               <span className="editorial-kicker text-terracotta-readable">
                 Core Disciplines
@@ -124,95 +124,95 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
             {/* Card 1: Interior Design */}
-            <div className="bg-white rounded-3xl p-8 border border-[#2E1A0E]/8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#2E1A0E]/8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#DFC9BC] flex items-center justify-center text-[#2E1A0E] mb-6">
-                  <Paintbrush className="w-6 h-6" />
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#DFC9BC] flex items-center justify-center text-[#2E1A0E] mb-3 sm:mb-6">
+                  <Paintbrush className="w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
                 <span className="image-caption-text">Service 01</span>
-                <h3 className="font-serif text-2xl font-normal text-[#2E1A0E] mt-1 mb-3">Interior Design</h3>
-                <p className="text-xs sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed mb-6">
+                <h3 className="font-serif text-lg sm:text-2xl font-normal text-[#2E1A0E] mt-1 mb-2 sm:mb-3 leading-snug">Interior Design</h3>
+                <p className="text-[11px] sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
                   Corporate office floors, luxury residential living, gold retail showrooms, preschools, and boutique hospitality spaces.
                 </p>
-                <ul className="space-y-2 text-xs text-[#2B2B2B] pt-4 border-t border-[#2E1A0E]/8 font-medium">
+                <ul className="hidden sm:block space-y-2 text-xs text-[#2B2B2B] pt-4 border-t border-[#2E1A0E]/8 font-medium">
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-terracotta-readable shrink-0" /><span>Executive boardrooms &amp; work bays</span></li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-terracotta-readable shrink-0" /><span>Photorealistic 3D visualization</span></li>
                 </ul>
               </div>
-              <div className="mt-8 pt-4">
-                <Link href="/design" className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-terracotta-readable hover:text-[#2E1A0E]">
-                  <span>Explore Interiors</span><ArrowUpRight className="w-3.5 h-3.5" />
+              <div className="mt-3 sm:mt-8 pt-2 sm:pt-4 border-t border-[#2E1A0E]/8 sm:border-0">
+                <Link href="/design" className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-terracotta-readable hover:text-[#2E1A0E]">
+                  <span>Explore</span><ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </Link>
               </div>
             </div>
 
             {/* Card 2: Architecture & Consultancy */}
-            <div className="bg-white rounded-3xl p-8 border border-[#2E1A0E]/8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#2E1A0E]/8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#E5DFDA] flex items-center justify-center text-[#8F3D2A] mb-6">
-                  <Building2 className="w-6 h-6" />
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#E5DFDA] flex items-center justify-center text-[#8F3D2A] mb-3 sm:mb-6">
+                  <Building2 className="w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
                 <span className="image-caption-text">Service 02</span>
-                <h3 className="font-serif text-2xl font-normal text-[#2E1A0E] mt-1 mb-3">Architecture &amp; Consultancy</h3>
-                <p className="text-xs sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed mb-6">
+                <h3 className="font-serif text-lg sm:text-2xl font-normal text-[#2E1A0E] mt-1 mb-2 sm:mb-3 leading-snug">Architecture &amp; Consultancy</h3>
+                <p className="text-[11px] sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
                   Master planning, bespoke residential &amp; commercial elevations, space advisory, and technical design consultancy.
                 </p>
-                <ul className="space-y-2 text-xs text-[#2B2B2B] pt-4 border-t border-[#2E1A0E]/8 font-medium">
+                <ul className="hidden sm:block space-y-2 text-xs text-[#2B2B2B] pt-4 border-t border-[#2E1A0E]/8 font-medium">
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-terracotta-readable shrink-0" /><span>Architectural planning &amp; elevations</span></li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-terracotta-readable shrink-0" /><span>Design consultancy &amp; feasibility</span></li>
                 </ul>
               </div>
-              <div className="mt-8 pt-4">
-                <Link href="/design?filter=exterior" className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-terracotta-readable hover:text-[#2E1A0E]">
-                  <span>Explore Architecture</span><ArrowUpRight className="w-3.5 h-3.5" />
+              <div className="mt-3 sm:mt-8 pt-2 sm:pt-4 border-t border-[#2E1A0E]/8 sm:border-0">
+                <Link href="/design?filter=exterior" className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-terracotta-readable hover:text-[#2E1A0E]">
+                  <span>Explore</span><ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </Link>
               </div>
             </div>
 
             {/* Card 3: Construction */}
-            <div className="bg-white rounded-3xl p-8 border border-[#2E1A0E]/8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#2E1A0E]/8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#2E1A0E]/15 flex items-center justify-center text-[#8F3D2A] mb-6">
-                  <HardHat className="w-6 h-6" />
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#FAF8F5] border border-[#2E1A0E]/15 flex items-center justify-center text-[#8F3D2A] mb-3 sm:mb-6">
+                  <HardHat className="w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
                 <span className="image-caption-text">Service 03</span>
-                <h3 className="font-serif text-2xl font-normal text-[#2E1A0E] mt-1 mb-3">Construction</h3>
-                <p className="text-xs sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed mb-6">
+                <h3 className="font-serif text-lg sm:text-2xl font-normal text-[#2E1A0E] mt-1 mb-2 sm:mb-3 leading-snug">Construction</h3>
+                <p className="text-[11px] sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
                   Full-cycle civil construction: topographic survey, deep foundation excavation, rebar reinforcement, brickwork, and interior fit-outs.
                 </p>
-                <ul className="space-y-2 text-xs text-[#2B2B2B] pt-4 border-t border-[#2E1A0E]/8 font-medium">
+                <ul className="hidden sm:block space-y-2 text-xs text-[#2B2B2B] pt-4 border-t border-[#2E1A0E]/8 font-medium">
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-terracotta-readable shrink-0" /><span>Multi-storey structural framing</span></li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-terracotta-readable shrink-0" /><span>Turnkey interior fit-out execution</span></li>
                 </ul>
               </div>
-              <div className="mt-8 pt-4">
-                <Link href="/construction" className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-terracotta-readable hover:text-[#2E1A0E]">
-                  <span>Explore Construction</span><ArrowUpRight className="w-3.5 h-3.5" />
+              <div className="mt-3 sm:mt-8 pt-2 sm:pt-4 border-t border-[#2E1A0E]/8 sm:border-0">
+                <Link href="/construction" className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-terracotta-readable hover:text-[#2E1A0E]">
+                  <span>Explore</span><ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </Link>
               </div>
             </div>
 
             {/* Card 4: BIM Solutions */}
-            <div className="bg-white rounded-3xl p-8 border border-[#2E1A0E]/8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#2E1A0E]/8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#E5DFDA] flex items-center justify-center text-[#2E1A0E] mb-6">
-                  <Cpu className="w-6 h-6" />
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#E5DFDA] flex items-center justify-center text-[#2E1A0E] mb-3 sm:mb-6">
+                  <Cpu className="w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
                 <span className="image-caption-text">Service 04</span>
-                <h3 className="font-serif text-2xl font-normal text-[#2E1A0E] mt-1 mb-3">BIM Solutions</h3>
-                <p className="text-xs sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed mb-6">
+                <h3 className="font-serif text-lg sm:text-2xl font-normal text-[#2E1A0E] mt-1 mb-2 sm:mb-3 leading-snug">BIM Solutions</h3>
+                <p className="text-[11px] sm:text-sm text-[#2B2B2B]/80 font-light leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
                   Parametric 3D building information modelling, MEP clash detection, material take-offs, and coordinated working drawing documentation.
                 </p>
-                <ul className="space-y-2 text-xs text-[#2B2B2B] pt-4 border-t border-[#2E1A0E]/8 font-medium">
+                <ul className="hidden sm:block space-y-2 text-xs text-[#2B2B2B] pt-4 border-t border-[#2E1A0E]/8 font-medium">
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-terracotta-readable shrink-0" /><span>Inter-disciplinary clash resolution</span></li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-terracotta-readable shrink-0" /><span>Model-driven BOQ &amp; as-builts</span></li>
                 </ul>
               </div>
-              <div className="mt-8 pt-4">
-                <Link href="/bim-solutions" className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-terracotta-readable hover:text-[#2E1A0E]">
-                  <span>Explore BIM Solutions</span><ArrowUpRight className="w-3.5 h-3.5" />
+              <div className="mt-3 sm:mt-8 pt-2 sm:pt-4 border-t border-[#2E1A0E]/8 sm:border-0">
+                <Link href="/bim-solutions" className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-terracotta-readable hover:text-[#2E1A0E]">
+                  <span>Explore</span><ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </Link>
               </div>
             </div>

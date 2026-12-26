@@ -161,11 +161,11 @@ export default function PriceCalculator() {
   };
 
   return (
-    <section id="estimate" className="py-24 lg:py-32 bg-[#F7F4F1] border-b border-[#2E1A0E]/8 scroll-mt-24">
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+    <section id="estimate" className="py-14 sm:py-24 lg:py-32 bg-[#F7F4F1] border-b border-[#2E1A0E]/8 scroll-mt-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-8">
         {/* Editorial Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E5DFDA] text-[#8F3D2A] text-xs font-semibold tracking-widest uppercase mb-4">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E5DFDA] text-[#8F3D2A] text-xs font-semibold tracking-widest uppercase mb-3 sm:mb-4">
             <Calculator className="w-3.5 h-3.5 text-[#B8654F]" />
             <span>Interactive Estimator</span>
           </div>
@@ -174,16 +174,16 @@ export default function PriceCalculator() {
             Estimate Your Project Investment
           </h2>
 
-          <p className="text-sm sm:text-base text-[#2B2B2B]/80 font-light leading-relaxed mt-3">
+          <p className="text-xs sm:text-base text-[#2B2B2B]/80 font-light leading-relaxed mt-2 sm:mt-3">
             Obtain an indicative budget benchmark tailored to your property typology, square footage, design requirements, and delivery timeline.
           </p>
         </div>
 
         {/* Calculator Main Container */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-12 border border-[#2E1A0E]/10 shadow-xl transition-all">
+        <div className="bg-white rounded-3xl p-4 sm:p-10 md:p-12 border border-[#2E1A0E]/10 shadow-xl transition-all">
           {/* Progress Bar (Only during steps 1 to 7) */}
           {currentStep <= totalSteps && (
-            <div className="mb-8">
+            <div className="mb-5 sm:mb-8">
               <div className="flex items-center justify-between text-xs font-medium text-[#63483A] mb-2.5">
                 <span className="uppercase tracking-wider">Step {currentStep} of {totalSteps}</span>
                 <span className="text-terracotta-readable font-semibold">
@@ -209,15 +209,17 @@ export default function PriceCalculator() {
           {/* STEP 1: SERVICE SELECTION                                      */}
           {/* ============================================================== */}
           {currentStep === 1 && (
-            <fieldset className="space-y-6 animate-in fade-in duration-300">
-              <legend className="font-serif text-2xl sm:text-3xl font-normal text-[#2E1A0E] mb-2">
-                1. Select the primary architectural discipline:
-              </legend>
-              <p className="text-xs sm:text-sm text-[#2B2B2B]/75 font-light mb-6">
-                Choose the scope of service your project requires.
-              </p>
+            <fieldset className="space-y-4 sm:space-y-6 animate-in fade-in duration-300">
+              <div>
+                <legend className="font-serif text-xl sm:text-3xl font-normal text-[#2E1A0E] mb-1 sm:mb-2">
+                  1. Select the primary architectural discipline:
+                </legend>
+                <p className="text-xs sm:text-sm text-[#2B2B2B]/75 font-light">
+                  Choose the scope of service your project requires.
+                </p>
+              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
                 {[
                   {
                     id: 'interior_design',
@@ -256,23 +258,23 @@ export default function PriceCalculator() {
                       key={opt.id}
                       type="button"
                       onClick={() => setInputs({ ...inputs, service: opt.id })}
-                      className={`p-5 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between focus:outline-hidden focus:ring-2 focus:ring-[#B8654F] ${
+                      className={`p-3 sm:p-5 rounded-xl sm:rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between focus:outline-hidden focus:ring-2 focus:ring-[#B8654F] ${
                         selected
-                          ? 'border-[#B8654F] bg-[#FAF8F5] shadow-xs'
+                          ? 'border-[#B8654F] bg-[#FAF8F5] shadow-xs ring-1 ring-[#B8654F]/30'
                           : 'border-[#2E1A0E]/12 hover:border-[#B8654F]/50 bg-white'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="font-serif text-xl font-normal text-[#2E1A0E]">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-serif text-base sm:text-xl font-normal text-[#2E1A0E] leading-snug">
                           {opt.title}
                         </span>
-                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border shrink-0 mt-0.5 ${
+                        <div className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center border shrink-0 mt-0.5 ${
                           selected ? 'border-[#B8654F] bg-[#B8654F] text-white' : 'border-[#2E1A0E]/30'
                         }`}>
-                          {selected && <Check className="w-3 h-3" />}
+                          {selected && <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3" />}
                         </div>
                       </div>
-                      <p className="text-xs text-[#2B2B2B]/70 mt-2 font-light">
+                      <p className="text-[11px] sm:text-xs text-[#2B2B2B]/70 mt-1.5 sm:mt-2 font-light line-clamp-2 sm:line-clamp-none leading-snug">
                         {opt.desc}
                       </p>
                     </button>
@@ -286,15 +288,17 @@ export default function PriceCalculator() {
           {/* STEP 2: PROPERTY TYPE                                          */}
           {/* ============================================================== */}
           {currentStep === 2 && (
-            <fieldset className="space-y-6 animate-in fade-in duration-300">
-              <legend className="font-serif text-2xl sm:text-3xl font-normal text-[#2E1A0E] mb-2">
-                2. What type of property is this assignment?
-              </legend>
-              <p className="text-xs sm:text-sm text-[#2B2B2B]/75 font-light mb-6">
-                Property typologies govern structural requirements, services complexity, and municipal standards.
-              </p>
+            <fieldset className="space-y-4 sm:space-y-6 animate-in fade-in duration-300">
+              <div>
+                <legend className="font-serif text-xl sm:text-3xl font-normal text-[#2E1A0E] mb-1 sm:mb-2">
+                  2. What type of property is this assignment?
+                </legend>
+                <p className="text-xs sm:text-sm text-[#2B2B2B]/75 font-light">
+                  Property typologies govern structural requirements, services complexity, and municipal standards.
+                </p>
+              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                 {[
                   {
                     id: 'residential',
@@ -328,29 +332,29 @@ export default function PriceCalculator() {
                       key={opt.id}
                       type="button"
                       onClick={() => setInputs({ ...inputs, propertyType: opt.id })}
-                      className={`p-5 rounded-2xl border text-left transition-all duration-200 flex items-start gap-4 focus:outline-hidden focus:ring-2 focus:ring-[#B8654F] ${
+                      className={`p-3 sm:p-5 rounded-xl sm:rounded-2xl border text-left transition-all duration-200 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 focus:outline-hidden focus:ring-2 focus:ring-[#B8654F] ${
                         selected
                           ? 'border-[#B8654F] bg-[#FAF8F5] shadow-xs'
                           : 'border-[#2E1A0E]/12 hover:border-[#B8654F]/50 bg-white'
                       }`}
                     >
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                      <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
                         selected ? 'bg-[#B8654F] text-white' : 'bg-[#E5DFDA] text-[#8F3D2A]'
                       }`}>
-                        <Icon className="w-5 h-5" />
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-serif text-lg font-normal text-[#2E1A0E]">
+                      <div className="flex-1 w-full">
+                        <div className="flex items-start justify-between gap-1.5">
+                          <span className="font-serif text-base sm:text-lg font-normal text-[#2E1A0E] leading-snug">
                             {opt.title}
                           </span>
-                          <div className={`w-4 h-4 rounded-full flex items-center justify-center border shrink-0 ${
+                          <div className={`w-4 h-4 rounded-full flex items-center justify-center border shrink-0 mt-0.5 ${
                             selected ? 'border-[#B8654F] bg-[#B8654F] text-white' : 'border-[#2E1A0E]/30'
                           }`}>
                             {selected && <Check className="w-2.5 h-2.5" />}
                           </div>
                         </div>
-                        <p className="text-xs text-[#2B2B2B]/70 mt-1 font-light">
+                        <p className="text-[11px] sm:text-xs text-[#2B2B2B]/70 mt-1 font-light line-clamp-2 sm:line-clamp-none">
                           {opt.sub}
                         </p>
                       </div>
@@ -452,15 +456,17 @@ export default function PriceCalculator() {
           {/* STEP 4: FINISH / QUALITY                                       */}
           {/* ============================================================== */}
           {currentStep === 4 && (
-            <fieldset className="space-y-6 animate-in fade-in duration-300">
-              <legend className="font-serif text-2xl sm:text-3xl font-normal text-[#2E1A0E] mb-2">
-                4. Select desired specification &amp; finish level:
-              </legend>
-              <p className="text-xs sm:text-sm text-[#2B2B2B]/75 font-light mb-6">
-                Specification tier determines material grades, joinery complexity, lighting fixtures, and architectural hardware.
-              </p>
+            <fieldset className="space-y-4 sm:space-y-6 animate-in fade-in duration-300">
+              <div>
+                <legend className="font-serif text-xl sm:text-3xl font-normal text-[#2E1A0E] mb-1 sm:mb-2">
+                  4. Select desired specification &amp; finish level:
+                </legend>
+                <p className="text-xs sm:text-sm text-[#2B2B2B]/75 font-light">
+                  Specification tier determines material grades, joinery complexity, lighting fixtures, and architectural hardware.
+                </p>
+              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
                 {[
                   {
                     id: 'standard',
@@ -487,14 +493,14 @@ export default function PriceCalculator() {
                       key={opt.id}
                       type="button"
                       onClick={() => setInputs({ ...inputs, finishQuality: opt.id })}
-                      className={`p-6 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between focus:outline-hidden focus:ring-2 focus:ring-[#B8654F] ${
+                      className={`p-4 sm:p-6 rounded-xl sm:rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between focus:outline-hidden focus:ring-2 focus:ring-[#B8654F] ${
                         selected
                           ? 'border-[#B8654F] bg-[#FAF8F5] shadow-xs ring-1 ring-[#B8654F]'
                           : 'border-[#2E1A0E]/12 hover:border-[#B8654F]/50 bg-white'
                       }`}
                     >
                       <div>
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center justify-between mb-1.5 sm:mb-3">
                           <span className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                             selected ? 'bg-[#8F3D2A] text-white' : 'bg-[#E5DFDA] text-[#63483A]'
                           }`}>
@@ -506,10 +512,10 @@ export default function PriceCalculator() {
                             {selected && <Check className="w-2.5 h-2.5" />}
                           </div>
                         </div>
-                        <h4 className="font-serif text-2xl font-normal text-[#2E1A0E] mb-2">
+                        <h4 className="font-serif text-xl sm:text-2xl font-normal text-[#2E1A0E] mb-1 sm:mb-2">
                           {opt.title}
                         </h4>
-                        <p className="text-xs text-[#2B2B2B]/70 font-light leading-relaxed">
+                        <p className="text-[11px] sm:text-xs text-[#2B2B2B]/70 font-light leading-relaxed">
                           {opt.desc}
                         </p>
                       </div>
@@ -534,7 +540,7 @@ export default function PriceCalculator() {
                   : 'Determine whether you require conceptual design only, or end-to-end turnkey site execution.'}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
                 {inputs.service === 'bim_solutions' ? (
                   // Adapted scope for BIM Solutions
                   [
@@ -617,23 +623,23 @@ export default function PriceCalculator() {
                         key={opt.id}
                         type="button"
                         onClick={() => setInputs({ ...inputs, scope: opt.id })}
-                        className={`p-5 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between focus:outline-hidden focus:ring-2 focus:ring-[#B8654F] ${
+                        className={`p-3 sm:p-5 rounded-xl sm:rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between focus:outline-hidden focus:ring-2 focus:ring-[#B8654F] ${
                           selected
                             ? 'border-[#B8654F] bg-[#FAF8F5] shadow-xs'
                             : 'border-[#2E1A0E]/12 hover:border-[#B8654F]/50 bg-white'
                         }`}
                       >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="font-serif text-lg font-normal text-[#2E1A0E]">
+                        <div className="flex items-start justify-between gap-1.5 mb-1 sm:mb-2">
+                          <span className="font-serif text-base sm:text-lg font-normal text-[#2E1A0E] leading-snug">
                             {opt.title}
                           </span>
-                          <div className={`w-4 h-4 rounded-full flex items-center justify-center border shrink-0 ${
+                          <div className={`w-4 h-4 rounded-full flex items-center justify-center border shrink-0 mt-0.5 ${
                             selected ? 'border-[#B8654F] bg-[#B8654F] text-white' : 'border-[#2E1A0E]/30'
                           }`}>
                             {selected && <Check className="w-2.5 h-2.5" />}
                           </div>
                         </div>
-                        <p className="text-xs text-[#2B2B2B]/70 font-light leading-relaxed">
+                        <p className="text-[11px] sm:text-xs text-[#2B2B2B]/70 font-light leading-snug line-clamp-2 sm:line-clamp-none">
                           {opt.sub}
                         </p>
                       </button>
@@ -1001,24 +1007,26 @@ export default function PriceCalculator() {
 
           {/* Stepper Navigation Buttons (Steps 1 to 7) */}
           {currentStep <= totalSteps && (
-            <div className="mt-10 pt-6 border-t border-[#2E1A0E]/10 flex items-center justify-between">
+            <div className="mt-6 sm:mt-10 sticky bottom-3 z-20 sm:static bg-white/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none px-3 py-2.5 sm:p-0 sm:pt-6 rounded-2xl sm:rounded-none border sm:border-0 sm:border-t border-[#2E1A0E]/12 shadow-lg sm:shadow-none flex items-center justify-between gap-2 mr-12 sm:mr-0">
               {currentStep > 1 ? (
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-[#2E1A0E] border border-[#2E1A0E]/20 hover:border-[#2E1A0E] transition-colors"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-[#2E1A0E] border border-[#2E1A0E]/20 hover:border-[#2E1A0E] transition-colors bg-white"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back</span>
                 </button>
               ) : (
-                <div />
+                <span className="text-[11px] font-medium text-[#63483A] sm:hidden">
+                  Select an option →
+                </span>
               )}
 
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#B8654F] hover:bg-[#8F3D2A] transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#B8654F] hover:bg-[#8F3D2A] transition-colors shadow-xs shrink-0"
               >
                 <span>{currentStep === totalSteps ? 'Calculate Estimate' : 'Next Step'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
