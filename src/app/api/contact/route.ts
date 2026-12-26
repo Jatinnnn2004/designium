@@ -1,9 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import nodemailer from 'nodemailer';
 import { getPersistentStorageRoot } from '@/lib/cms-server';
 
-interface EstimateData {
+export const dynamic = 'force-dynamic';
+
+export interface EstimateData {
   service: string;
   propertyType: string;
   areaSqFt: number;
@@ -14,7 +17,7 @@ interface EstimateData {
   formattedRange: string;
 }
 
-interface ContactSubmission {
+export interface ContactSubmission {
   id: string;
   name: string;
   email: string;
@@ -24,7 +27,105 @@ interface ContactSubmission {
   budget?: string;
   message: string;
   estimate?: EstimateData;
+  emailSent?: boolean;
   createdAt: string;
+}
+
+function isAuthorized(request: NextRequest): boolean {
+  const configured = process.env.ADMIN_PASSWORD;
+  if (!configured) return true;
+  const headerPass = request.headers.get('x-admin-password');
+  const cookiePass = request.cookies.get('designium_admin_auth')?.value;
+  return headerPass === configured || cookiePass === configured;
+}
+
+function getEnquiriesFilePath(): string {
+  const persistentRoot = getPersistentStorageRoot();
+  const dataDir = persistentRoot || path.join(process.cwd(), 'src', 'data');
+  if (!fs.existsSync(/*turbopackIgnore: true*/ dataDir)) {
+    fs.mkdirSync(/*turbopackIgnore: true*/ dataDir, { recursive: true });
+  }
+  return path.join(dataDir, 'enquiries.json');
+}
+
+function readEnquiries(): ContactSubmission[] {
+  try {
+    const filePath = getEnquiriesFilePath();
+    if (!fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
+      return [];
+    }
+    const raw = fs.readFileSync(/*turbopackIgnore: true*/ filePath, 'utf-8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as ContactSubmission[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeEnquiries(enquiries: ContactSubmission[]): boolean {
+  try {
+    const filePath = getEnquiriesFilePath();
+    fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(enquiries, null, 2), 'utf-8');
+    return true;
+  } catch (err) {
+    console.warn('Enquiry file write skipped:', err);
+    return false;
+  }
+}
+
+function buildWhatsappUrl(submission: ContactSubmission): string {
+  const lines = [
+    `*New DESIGNIUM Website ${submission.estimate ? 'Estimate & ' : ''}Enquiry*`,
+    `Name: ${submission.name}`,
+    `Phone: ${submission.phone}`,
+    `Email: ${submission.email}`,
+    `Discipline: ${submission.service}`,
+    `Location: ${submission.location}`,
+  ];
+  if (submission.budget && submission.budget !== 'Undisclosed') {
+    lines.push(`Estimated Budget: ${submission.budget}`);
+  }
+  if (submission.estimate) {
+    lines.push(
+      `Specs: ${submission.estimate.areaSqFt} sq ft | ${submission.estimate.propertyType} | ${submission.estimate.finishQuality}`
+    );
+  }
+  lines.push(`Brief: ${submission.message}`);
+  return `https://wa.me/918383848430?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export async function GET(request: NextRequest) {
+  if (!isAuthorized(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  const enquiries = readEnquiries();
+  return NextResponse.json(
+    { enquiries },
+    { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+  );
+}
+
+export async function DELETE(request: NextRequest) {
+  if (!isAuthorized(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  const id = request.nextUrl.searchParams.get('id');
+  if (!id) {
+    return NextResponse.json({ error: 'Missing enquiry id' }, { status: 400 });
+  }
+  const existing = readEnquiries();
+  const next = existing.filter((item) => item.id !== id);
+  writeEnquiries(next);
+  return NextResponse.json({ success: true, enquiries: next });
 }
 
 export async function POST(request: Request) {
@@ -71,11 +172,76 @@ export async function POST(request: Request) {
       budget: budget?.trim() || (estimate?.formattedRange ? estimate.formattedRange : 'Undisclosed'),
       message: finalMessage,
       estimate: estimate || undefined,
+      emailSent: false,
       createdAt: new Date().toISOString()
     };
 
-    // 3. Webhook dispatch (e.g. Google Sheets / CRM webhook for production)
-    const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
+    // 3. Optional SMTP dispatch via nodemailer
+    const smtpHost = process.env.SMTP_HOST?.trim();
+    const smtpUser = process.env.SMTP_USER?.trim();
+    const smtpPass = process.env.SMTP_PASS?.trim();
+    if (smtpHost && smtpUser && smtpPass && !smtpPass.includes('your-secure-app-password')) {
+      try {
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port: Number(process.env.SMTP_PORT || 587),
+          secure: process.env.SMTP_SECURE === 'true',
+          auth: { user: smtpUser, pass: smtpPass },
+        });
+        const recipient = process.env.SMTP_TO?.trim() || 'Connect@Designium.in';
+        const fromAddress = process.env.SMTP_FROM?.trim() || `DESIGNIUM Enquiries <${smtpUser}>`;
+
+        const textLines = [
+          `New DESIGNIUM Website Enquiry (${submission.id})`,
+          `Name: ${submission.name}`,
+          `Email: ${submission.email}`,
+          `Phone: ${submission.phone}`,
+          `Service: ${submission.service}`,
+          `Location: ${submission.location}`,
+          `Budget / Estimate: ${submission.budget || 'Undisclosed'}`,
+          submission.estimate
+            ? `Estimate Breakdown: ${submission.estimate.areaSqFt} sq ft | ${submission.estimate.propertyType} | ${submission.estimate.finishQuality} | ${submission.estimate.timeline}`
+            : '',
+          `Message:\n${submission.message}`,
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        const htmlBody = `
+          <div style="font-family: sans-serif; color: #2E1A0E; max-width: 600px;">
+            <h2 style="margin: 0 0 12px;">New DESIGNIUM Website Enquiry</h2>
+            <p style="color: #63483A; font-size: 13px; margin: 0 0 16px;">Submission ID: ${escapeHtml(submission.id)}</p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+              <tr><td style="padding: 6px 0; font-weight: 600;">Name</td><td>${escapeHtml(submission.name)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: 600;">Email</td><td>${escapeHtml(submission.email)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: 600;">Phone</td><td>${escapeHtml(submission.phone)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: 600;">Service</td><td>${escapeHtml(submission.service)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: 600;">Location</td><td>${escapeHtml(submission.location)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: 600;">Budget / Estimate</td><td>${escapeHtml(submission.budget || 'Undisclosed')}</td></tr>
+            </table>
+            <div style="margin-top: 16px; padding: 12px; background: #FAF8F5; border: 1px solid #E5DFDA; border-radius: 8px;">
+              <strong>Project Brief:</strong>
+              <p style="margin: 6px 0 0; white-space: pre-wrap;">${escapeHtml(submission.message)}</p>
+            </div>
+          </div>
+        `;
+
+        await transporter.sendMail({
+          from: fromAddress,
+          to: recipient,
+          replyTo: submission.email,
+          subject: `[DESIGNIUM] ${submission.service} Enquiry — ${submission.name}`,
+          text: textLines,
+          html: htmlBody,
+        });
+        submission.emailSent = true;
+      } catch (smtpErr) {
+        console.error('SMTP email dispatch error:', smtpErr);
+      }
+    }
+
+    // 4. Webhook dispatch (e.g. Google Sheets / CRM webhook for production)
+    const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
     if (webhookUrl) {
       try {
         await fetch(webhookUrl, {
@@ -88,43 +254,19 @@ export async function POST(request: Request) {
       }
     }
 
-    // 4. Local or persistent storage fallback (when CMS_STORAGE_DIR is set or in development)
-    const persistentRoot = getPersistentStorageRoot();
-    if (persistentRoot || process.env.NODE_ENV === 'development') {
-      try {
-        const dataDir = persistentRoot || path.join(process.cwd(), 'src', 'data');
-        if (!fs.existsSync(/*turbopackIgnore: true*/ dataDir)) {
-          fs.mkdirSync(/*turbopackIgnore: true*/ dataDir, { recursive: true });
-        }
-        const filePath = path.join(dataDir, 'enquiries.json');
-        let enquiries: ContactSubmission[] = [];
-        if (fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
-          const fileContent = fs.readFileSync(/*turbopackIgnore: true*/ filePath, 'utf-8');
-          try {
-            enquiries = JSON.parse(fileContent);
-          } catch {
-            enquiries = [];
-          }
-        }
-        enquiries.unshift(submission);
-        fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(enquiries, null, 2), 'utf-8');
-      } catch (saveErr) {
-        console.warn('Local dev file save skipped:', saveErr);
-      }
-    }
+    // 5. Persist locally / in CMS_STORAGE_DIR so enquiries always appear in /admin
+    const existing = readEnquiries();
+    existing.unshift(submission);
+    writeEnquiries(existing);
 
-    // 5. Optional SMTP dispatch
-    const smtpHost = process.env.SMTP_HOST;
-    if (smtpHost && process.env.SMTP_USER && process.env.SMTP_PASS) {
-      console.log(`[SMTP] Sending enquiry notification for ${submission.name} to Connect@Designium.in`);
-    } else {
-      console.log(`[Enquiry Processed] ID ${submission.id} for ${submission.name} (${submission.service})`);
-    }
+    const whatsappUrl = buildWhatsappUrl(submission);
 
     return NextResponse.json({
       success: true,
       message: 'Thank you for contacting DESIGNIUM. Our team will review your brief and get back to you within 24 hours.',
-      submissionId: submission.id
+      submissionId: submission.id,
+      emailSent: submission.emailSent,
+      whatsappUrl,
     });
   } catch (error) {
     console.error('API Contact route error:', error);

@@ -16,43 +16,38 @@ import {
   ArrowUpRight 
 } from 'lucide-react';
 
+function resolveInitialService(serviceParam: string | null): string {
+  if (!serviceParam) return 'Interior Design';
+  const lower = serviceParam.toLowerCase();
+  if (lower.includes('bim')) return 'BIM Solutions';
+  if (lower.includes('work') || lower.includes('execution')) return 'Work Execution';
+  if (lower.includes('project') || lower.includes('management')) return 'Project Management';
+  if (lower.includes('construction')) return 'Construction';
+  if (lower.includes('consultancy') || lower.includes('exterior') || lower.includes('architecture')) {
+    return 'Architecture & Consultancy';
+  }
+  return 'Interior Design';
+}
+
 function ContactFormInner() {
   const searchParams = useSearchParams();
   const serviceParam = searchParams.get('service');
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
     phone: '',
-    service: 'Interior Design',
+    service: resolveInitialService(serviceParam),
     location: '',
     budget: '',
     message: '',
     website_trap: '' // Honeypot field
-  });
-
-  useEffect(() => {
-    if (serviceParam) {
-      const lower = serviceParam.toLowerCase();
-      if (lower.includes('bim')) {
-        setFormData(prev => ({ ...prev, service: 'BIM Solutions' }));
-      } else if (lower.includes('work') || lower.includes('execution')) {
-        setFormData(prev => ({ ...prev, service: 'Work Execution' }));
-      } else if (lower.includes('project') || lower.includes('management')) {
-        setFormData(prev => ({ ...prev, service: 'Project Management' }));
-      } else if (lower.includes('construction')) {
-        setFormData(prev => ({ ...prev, service: 'Construction' }));
-      } else if (lower.includes('consultancy') || lower.includes('exterior') || lower.includes('architecture')) {
-        setFormData(prev => ({ ...prev, service: 'Architecture & Consultancy' }));
-      } else if (lower.includes('interior')) {
-        setFormData(prev => ({ ...prev, service: 'Interior Design' }));
-      }
-    }
-  }, [serviceParam]);
+  }));
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [successToast, setSuccessToast] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,6 +85,7 @@ function ContactFormInner() {
       if (res.ok && data.success) {
         setStatus('success');
         setSuccessToast(true);
+        setWhatsappUrl(typeof data.whatsappUrl === 'string' ? data.whatsappUrl : null);
         setFormData({
           name: '',
           email: '',
@@ -100,7 +96,7 @@ function ContactFormInner() {
           message: '',
           website_trap: ''
         });
-        setTimeout(() => setSuccessToast(false), 8000);
+        setTimeout(() => setSuccessToast(false), 12000);
       } else {
         setStatus('error');
         setErrorMessage(data.error || 'Failed to submit enquiry. Please try again.');
@@ -164,6 +160,18 @@ function ContactFormInner() {
                     <p className="text-xs text-emerald-700 mt-0.5">
                       Thank you for contacting DESIGNIUM. Our studio leads will review your requirements and reach out within 24 hours.
                     </p>
+                    {whatsappUrl && (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2E1A0E] text-white text-xs font-semibold tracking-wider uppercase hover:bg-[#8F3D2A] transition-colors"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Send Brief on WhatsApp ({BRAND_DATA.phones[0].display})</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               )}

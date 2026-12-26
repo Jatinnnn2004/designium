@@ -11,10 +11,10 @@ export default function Footer() {
       <div className="border-b border-[#E5DFDA]/15 pb-12 mb-14 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 mb-4 flex items-center justify-between">
           <span className="editorial-kicker text-[#DFC9BC]">
-            Trusted Client & Project Collaborations
+            Trusted Client &amp; Project Collaborations
           </span>
           <span className="text-[11px] text-[#DFC9BC]/70 tracking-widest uppercase">
-            [Wordmarks shown â€¢ Logos pending confirmation]
+            Institutional • Corporate • Luxury Residential
           </span>
         </div>
 
@@ -25,7 +25,7 @@ export default function Footer() {
                 <span className="font-serif text-2xl md:text-3xl tracking-widest uppercase text-[#FAF8F5]/85 hover:text-[#DFC9BC] transition-colors">
                   {client}
                 </span>
-                <span className="text-[#B8654F] text-lg">â€¢</span>
+                <span className="text-[#B8654F] text-lg">•</span>
               </div>
             ))}
           </div>

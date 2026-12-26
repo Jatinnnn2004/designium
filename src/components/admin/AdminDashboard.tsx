@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCms } from '@/components/CmsProvider';
@@ -24,9 +24,13 @@ import {
   FolderKanban,
   HelpCircle,
   Image as ImageIcon,
+  Inbox,
   Loader2,
   Lock,
+  Mail,
+  MapPin,
   MessageSquareQuote,
+  Phone,
   Plus,
   RotateCcw,
   Save,
@@ -36,7 +40,20 @@ import {
   Users,
 } from 'lucide-react';
 
-type AdminTab = 'work' | 'page_media' | 'team' | 'reviews' | 'blog' | 'faq';
+type AdminTab = 'work' | 'page_media' | 'team' | 'reviews' | 'blog' | 'faq' | 'enquiries';
+
+interface EnquiryLead {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  location: string;
+  budget?: string;
+  message: string;
+  emailSent?: boolean;
+  createdAt: string;
+}
 type WorkSubView = 'projects' | 'slots';
 type PageFilter = 'all' | SitePageKey;
 
@@ -113,6 +130,58 @@ export default function AdminDashboard({
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [passwordInput, setPasswordInput] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
+
+  const [enquiries, setEnquiries] = useState<EnquiryLead[]>([]);
+  const [loadingEnquiries, setLoadingEnquiries] = useState(false);
+
+  const fetchEnquiries = async () => {
+    setLoadingEnquiries(true);
+    try {
+      const res = await fetch('/api/contact', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.enquiries)) {
+          setEnquiries(data.enquiries);
+        }
+      }
+    } catch {
+      // Ignore network hiccup on enquiries fetch
+    } finally {
+      setLoadingEnquiries(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!authenticated) return;
+    let active = true;
+    fetch('/api/contact', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data && Array.isArray(data.enquiries)) {
+          setEnquiries(data.enquiries);
+        }
+      })
+      .catch(() => {
+        // Ignore network hiccup on initial enquiries fetch
+      });
+    return () => {
+      active = false;
+    };
+  }, [authenticated]);
+
+  const handleDeleteEnquiry = async (id: string) => {
+    try {
+      const res = await fetch(`/api/contact?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.enquiries)) {
+          setEnquiries(data.enquiries);
+        }
+      }
+    } catch {
+      // Ignore delete failure
+    }
+  };
 
   const persistCms = async (nextData: CmsData, message = 'Changes saved to live site') => {
     setSaving(true);
@@ -430,6 +499,7 @@ export default function AdminDashboard({
               { id: 'reviews', label: 'Rolling Reviews & Photos', icon: MessageSquareQuote, count: draft.reviews.length },
               { id: 'blog', label: 'Blog Journal', icon: BookOpen, count: draft.blogs.length },
               { id: 'faq', label: 'Home F&Q', icon: HelpCircle, count: draft.faqs.length },
+              { id: 'enquiries', label: 'Client Enquiries', icon: Inbox, count: enquiries.length },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;
@@ -2120,6 +2190,114 @@ export default function AdminDashboard({
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* TAB 7: CLIENT ENQUIRIES & ESTIMATOR LEADS                      */}
+        {/* ============================================================== */}
+        {activeTab === 'enquiries' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-[#2E1A0E]/10">
+              <div>
+                <h2 className="font-serif text-2xl font-normal text-[#2E1A0E]">
+                  Contact Form &amp; Price Estimator Leads ({enquiries.length})
+                </h2>
+                <p className="text-xs text-bronze-readable mt-1">
+                  Every form and calculator submission is stored permanently on the server here (and forwarded via email when SMTP is configured).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void fetchEnquiries()}
+                disabled={loadingEnquiries}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#E5DFDA] text-[#2E1A0E] hover:bg-[#DFC9BC] disabled:opacity-50"
+              >
+                <RotateCcw className={`w-3.5 h-3.5 ${loadingEnquiries ? 'animate-spin' : ''}`} />
+                <span>Refresh Leads</span>
+              </button>
+            </div>
+
+            {enquiries.length === 0 ? (
+              <div className="bg-white p-12 rounded-3xl border border-[#2E1A0E]/10 text-center space-y-2">
+                <p className="font-serif text-2xl text-[#2E1A0E]">No Enquiries Yet</p>
+                <p className="text-xs text-bronze-readable">
+                  Submissions from /contact and the Home Price Estimator will appear here immediately.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {enquiries.map((lead) => (
+                  <div
+                    key={lead.id}
+                    className="bg-white p-6 rounded-3xl border border-[#2E1A0E]/10 shadow-2xs space-y-4"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-serif text-xl font-normal text-[#2E1A0E]">
+                            {lead.name}
+                          </h3>
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#E5DFDA] text-[#8F3D2A] text-[10px] font-semibold uppercase tracking-wider">
+                            {lead.service}
+                          </span>
+                          {lead.budget && lead.budget !== 'Undisclosed' && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#2E1A0E] text-white text-[10px] font-semibold tracking-wider">
+                              {lead.budget}
+                            </span>
+                          )}
+                          {lead.emailSent && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold uppercase tracking-wider">
+                              Email Sent
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-bronze-readable">
+                          {new Date(lead.createdAt).toLocaleString('en-IN', {
+                            dateStyle: 'medium',
+                            timeStyle: 'short',
+                          })}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => void handleDeleteEnquiry(lead.id)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:underline"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#2B2B2B]">
+                      <a
+                        href={`tel:${lead.phone}`}
+                        className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#2E1A0E]/8 hover:border-[#8F3D2A]"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#8F3D2A]" />
+                        <span>{lead.phone}</span>
+                      </a>
+                      <a
+                        href={`mailto:${lead.email}`}
+                        className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#2E1A0E]/8 hover:border-[#8F3D2A]"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-[#8F3D2A]" />
+                        <span className="truncate">{lead.email}</span>
+                      </a>
+                      <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#2E1A0E]/8">
+                        <MapPin className="w-3.5 h-3.5 text-[#8F3D2A] shrink-0" />
+                        <span className="truncate">{lead.location}</span>
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-[#2B2B2B] bg-[#FAF8F5] p-4 rounded-2xl border border-[#2E1A0E]/8 whitespace-pre-wrap leading-relaxed">
+                      {lead.message}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

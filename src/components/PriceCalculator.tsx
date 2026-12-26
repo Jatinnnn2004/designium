@@ -64,6 +64,7 @@ export default function PriceCalculator() {
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
   // Calculate real-time estimate result
   const result = calculateEstimate(inputs);
@@ -84,6 +85,7 @@ export default function PriceCalculator() {
     setCurrentStep(1);
     setSubmitSuccess(false);
     setSubmitError('');
+    setWhatsappUrl(null);
     setLeadErrors({});
   };
 
@@ -147,6 +149,7 @@ export default function PriceCalculator() {
       const data = await res.json();
       if (res.ok && data.success) {
         setSubmitSuccess(true);
+        setWhatsappUrl(typeof data.whatsappUrl === 'string' ? data.whatsappUrl : null);
       } else {
         setSubmitError(data.error || 'Failed to register quotation request. Please try calling directly.');
       }
@@ -864,6 +867,18 @@ export default function PriceCalculator() {
                     <p className="text-xs sm:text-sm text-emerald-800 leading-relaxed font-light">
                       Thank you, {leadData.name}. Our principal architectural lead will review your {result.breakdown.areaSqFt} sq ft project parameters and contact you at {leadData.phone} within 24 hours.
                     </p>
+                    {whatsappUrl && (
+                      <div className="pt-3">
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2E1A0E] text-white text-xs font-semibold tracking-wider uppercase hover:bg-[#8F3D2A] transition-colors"
+                        >
+                          <span>Share Estimate on WhatsApp (+91 83 83 84 84 30)</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <form onSubmit={handleLeadSubmit} className="space-y-4">

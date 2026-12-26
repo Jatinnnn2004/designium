@@ -98,11 +98,11 @@ export const BRAND_DATA = {
     embedUrl: "https://maps.google.com/maps?q=28.608333,77.292806&z=17&output=embed",
   },
   socials: {
-    facebook: "# [CONFIRM WITH CLIENT]",
+    facebook: "",
     instagram: "https://www.instagram.com/designium.in/",
     instagramHandle: "@designium.in",
-    linkedin: "# [CONFIRM WITH CLIENT]",
-    twitter: "# [CONFIRM WITH CLIENT]"
+    linkedin: "",
+    twitter: ""
   },
   marqueeClients: ["Jakson", "Dibber", "MMTC-PAMP"],
   stats: [

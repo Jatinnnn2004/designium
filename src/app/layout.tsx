@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: 'https://designium.in',
-    title: 'DESIGNIUM â€” Architecture | Interior Design | Construction | BIM',
+    title: 'DESIGNIUM — Architecture | Interior Design | Construction | BIM',
     description:
       'Premier multidisciplinary architectural studio in Delhi NCR offering Architecture, Interior Design, Construction, and BIM Solutions under one roof.',
     siteName: 'DESIGNIUM',
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DESIGNIUM â€” Architecture | Interior Design | Construction | BIM',
+    title: 'DESIGNIUM — Architecture | Interior Design | Construction | BIM',
     description:
       'Premier multidisciplinary architectural studio in Delhi NCR delivering turnkey residential, corporate, construction, and BIM assignments.',
     images: ['/images/hero/hero-dusk-residence.webp'],
@@ -122,7 +122,7 @@ export default function RootLayout({
       'Construction & Civil Execution',
       'Building Information Modeling (BIM)'
     ],
-    'priceRange': 'â‚¹â‚¹â‚¹â‚¹'
+    'priceRange': '₹₹₹₹'
   };
 
   return (
